@@ -68,7 +68,7 @@ Each item has emojis denoting:
 
 | Name | Description | 🟠 | 🟢 | 🟣 | 🔵 |
 | :- | :- | :- | :- | :- | :- |
-| [jsonc/key-spacing](https://ota-meshi.github.io/eslint-plugin-jsonc/rules/key-spacing.html) | Requires no space before property colons and one space after in all JSON files | 🟠 |  |  |  |
+| [jsonc/key-spacing](https://ota-meshi.github.io/eslint-plugin-jsonc/rules/key-spacing.html) | Requires no space before property colons and one space after in all JSON files | 🟠 | 🟢 |  |  |
 
 #### General TS rules
 

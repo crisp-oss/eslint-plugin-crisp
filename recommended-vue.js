@@ -3,6 +3,8 @@ import pluginJS from "@eslint/js";
 import pluginJSDoc from "eslint-plugin-jsdoc";
 import pluginVue from "eslint-plugin-vue";
 import pluginVuePug from "eslint-plugin-vue-pug";
+import pluginJSONC from "eslint-plugin-jsonc";
+import * as parserJSONC from "jsonc-eslint-parser";
 
 export default function configRecommendedVue(pluginCrisp) {
   return [
@@ -417,6 +419,30 @@ export default function configRecommendedVue(pluginCrisp) {
         "crisp/vue-ref-case": "error",
         "crisp/vue-watch-handler": "error",
         "crisp/vue-watch-order": "error"
+      }
+    },
+
+    {
+      files: ["**/*.json"],
+
+      languageOptions: {
+        parser: parserJSONC,
+
+        parserOptions: {
+          jsonSyntax: "JSON"
+        }
+      },
+
+      plugins: {
+        jsonc: pluginJSONC
+      },
+
+      rules: {
+        "jsonc/key-spacing": ["error", {
+          "beforeColon": false,
+          "afterColon": true,
+          "mode": "strict"
+        }]
       }
     }
   ];
