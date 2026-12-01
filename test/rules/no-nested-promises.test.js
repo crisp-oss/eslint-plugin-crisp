@@ -79,6 +79,48 @@ ruleTester.run("no-nested-promises", rule, {
           allowMaxLines: 1
         }
       ]
+    },
+    {
+      code: lines(
+        "Promise.resolve()",
+        "  .then(() => {",
+        "    // Check if a live hook exists",
+        "    return this._app.helper.plugin.check_hook(",
+        "      plugin_id, \"live\"",
+        "    )",
+        "      .then(() => {",
+        "        return Promise.resolve(true);",
+        "      })",
+        "      .catch(() => {",
+        "        return Promise.resolve(false);",
+        "      });",
+        "  });"
+      ),
+      options: [
+        {
+          allowMaxLines: 3
+        }
+      ]
+    },
+    {
+      code: lines(
+        "doSomeWork()",
+        "  .then(() => {",
+        "    return doSomeMoreWork()",
+        "      .then((value) => value)",
+        "      .then(() => { return true; })",
+        "      .then(() => {",
+        "        const first = 1;",
+        "",
+        "        return first;",
+        "      });",
+        "  });"
+      ),
+      options: [
+        {
+          allowMaxLines: 3
+        }
+      ]
     }
   ],
 
@@ -89,8 +131,12 @@ ruleTester.run("no-nested-promises", rule, {
         "  .then(() => {",
         "    return doSomeMoreWork()",
         "      .then(handle)",
-        "      .then(handleMore)",
-        "      .then(handleEvenMore);",
+        "      .then(() => {",
+        "        const first = 1;",
+        "        const second = 2;",
+        "",
+        "        return first + second;",
+        "      });",
         "  });"
       ),
       options: [
@@ -110,13 +156,14 @@ ruleTester.run("no-nested-promises", rule, {
         "doSomeWork()",
         "  .then(() => {",
         "    return doSomeMoreWork().then(() => {",
+        "      // Handle the result",
         "      return handle();",
         "    });",
         "  });"
       ),
       options: [
         {
-          allowMaxLines: 2
+          allowMaxLines: 1
         }
       ],
       errors: [

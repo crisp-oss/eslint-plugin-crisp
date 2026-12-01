@@ -42,9 +42,11 @@ function getChainMethods(firstCall) {
 }
 
 /**
- * Returns the last link of a chain, starting from its first link
+ * Lists the calls of a chain, starting from its first link
  */
-function getChainEnd(firstCall) {
+function getChainCalls(firstCall) {
+  const calls = [firstCall];
+
   let call = firstCall;
 
   while (
@@ -53,9 +55,31 @@ function getChainEnd(firstCall) {
     isChainCall(call.parent.parent) === true
   ) {
     call = call.parent.parent;
+
+    calls.push(call);
   }
 
-  return call;
+  return calls;
+}
+
+/**
+ * Counts the lines of a callback body (eg. 1 for '() => {\n  return x;\n}')
+ */
+function countBodyLines(callback) {
+  const body = callback.body;
+
+  // Expression bodies (eg. '() => value')
+  if (body.type !== "BlockStatement") {
+    return body.loc.end.line - body.loc.start.line + 1;
+  }
+
+  // Single-line blocks (eg. '() => { return value; }')
+  if (body.loc.start.line === body.loc.end.line) {
+    return (body.body.length > 0) ? 1 : 0;
+  }
+
+  // Lines between the opening and closing braces
+  return body.loc.end.line - body.loc.start.line - 1;
 }
 
 /**
@@ -80,7 +104,7 @@ export default {
     type: "suggestion",
     docs: {
       description:
-        "Disallow promise chains nested within the callbacks of another promise chain, except '.catch()'-only chains and short chains (see 'allowMaxLines').",
+        "Disallow promise chains nested within the callbacks of another promise chain, except '.catch()'-only chains and chains with short callbacks (see 'allowMaxLines').",
       category: "Best Practices",
       recommended: false
     },
@@ -105,8 +129,8 @@ export default {
   },
 
   create(context) {
-    // Nested chains spanning up to this many lines are allowed (eg. a short \
-    //   'doWork().then(handle)'), defaults to none
+    // Nested chains whose callbacks each have a body of up to this many lines \
+    //   are allowed (eg. '.then(() => {\n  return true;\n})'), defaults to none
     const allowMaxLines = context.options[0]?.allowMaxLines ?? 0;
 
     return {
@@ -130,11 +154,20 @@ export default {
           return;
         }
 
-        // Short nested chains are allowed, as per configuration
-        const chain = getChainEnd(node);
-        const lineCount = chain.loc.end.line - chain.loc.start.line + 1;
+        // Nested chains with short callbacks are allowed, as per configuration
+        const hasShortCallbacks = (
+          allowMaxLines > 0 &&
+          getChainCalls(node).every((call) => {
+            return call.arguments.every((argument) => {
+              return (
+                FUNCTION_TYPES.has(argument.type) === false ||
+                countBodyLines(argument) <= allowMaxLines
+              );
+            });
+          })
+        );
 
-        if (lineCount <= allowMaxLines) {
+        if (hasShortCallbacks === true) {
           return;
         }
 
