@@ -46,13 +46,8 @@ export default {
       return groupOrder.indexOf(group);
     }
 
-    function getRelativePositionMessage(currentGroupIndex, groupName) {
-      // Search for the nearest group that is present in the file
-      for (let i = currentGroupIndex - 1; i >= 0; i--) {
-        if (existingGroups.has(groupOrder[i])) {
-          return `should be after '${groupOrder[i]}' group`;
-        }
-      }
+    function getRelativePositionMessage(currentGroupIndex) {
+      // Only reference a preceding group that conflicts with the required order.
       for (let i = currentGroupIndex + 1; i < groupOrder.length; i++) {
         if (existingGroups.has(groupOrder[i])) {
           return `should be before '${groupOrder[i]}' group`;
@@ -63,7 +58,7 @@ export default {
 
     function checkGroupOrder(node, currentGroupIndex, groupName) {
       if (currentGroupIndex < lastGroupIndex) {
-        const positionMessage = getRelativePositionMessage(currentGroupIndex, groupName);
+        const positionMessage = getRelativePositionMessage(currentGroupIndex);
         context.report({
           node,
           message: `Import group '${groupName}' ${positionMessage}.`,

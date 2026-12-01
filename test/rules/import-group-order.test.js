@@ -111,7 +111,7 @@ ruleTester.run("import-group-order", rule, {
       ].join("\n"),
       errors: [
         {
-          message: "Import group 'PROJECT: COMPONENTS' should be after 'NPM' group."
+          message: "Import group 'PROJECT: COMPONENTS' should be before 'TYPES' group."
         }
       ]
     },
@@ -236,6 +236,27 @@ vueRuleTester.run("import-group-order (Vue)", rule, {
     }
   ],
   invalid: [
+    {
+      filename: "WebsiteIndex.vue",
+      code: [
+        "<script>",
+        "// NPM",
+        "import { defineComponent } from \"vue\";",
+        "// PROJECT: MANAGERS",
+        "import NotificationsManager from \"@/managers/notifications\";",
+        "// PROJECT: MIXINS",
+        "import RouteMixin from \"@shared/mixins/common/RouteMixin\";",
+        "// PROJECT: HELPERS",
+        "import UtilitiesHelper from \"@shared/helpers/common/utilities\";",
+        "</script>"
+      ].join("\n"),
+      errors: [
+        {
+          message: "Import group 'PROJECT: MIXINS' should be before 'PROJECT: MANAGERS' group.",
+          line: 7
+        }
+      ]
+    },
     {
       filename: "Component.vue",
       code: [
