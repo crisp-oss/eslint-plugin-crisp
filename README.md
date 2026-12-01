@@ -176,7 +176,7 @@ Each item has emojis denoting:
 | [crisp/vue-pinia-action-single-parameter](https://github.com/crisp-oss/eslint-plugin-crisp/blob/master/rules/vue-pinia-action-single-parameter.js) | Requires Pinia actions to accept at most one payload argument |  | 🟢 |  | 🔵 |
 | [crisp/regex-in-constructor](https://github.com/crisp-oss/eslint-plugin-crisp/blob/master/rules/regex-in-constructor.js) | Ensures regular expressions are defined in the class constructor | 🟠 | 🟢 | 🟣 | 🔵 |
 | [crisp/ternary-parenthesis](https://github.com/crisp-oss/eslint-plugin-crisp/blob/master/rules/ternary-parenthesis.js) | Enforces parentheses around conditions with operators in ternary expressions | 🟠 | 🟢 | 🟣 | 🔵 |
-| [crisp/time-constant-comment](https://github.com/crisp-oss/eslint-plugin-crisp/blob/master/rules/time-constant-comment.js) | Requires top-level integer `SECOND` / `MILLISECOND` / `DELAY` / `AFTER` / `EXPIRE` constants to be followed by a comment stating the equivalent time (eg. `// 1 second`) | 🟠 |  |  |  |
+| [crisp/time-constant-comment](https://github.com/crisp-oss/eslint-plugin-crisp/blob/master/rules/time-constant-comment.js) | Requires top-level integer `SECOND` / `MILLISECOND` / `DELAY` / `AFTER` / `EXPIRE` constants to be followed by a comment stating the equivalent time (eg. `// 1 second`) | 🟠 | 🟢 |  |  |
 | [crisp/two-lines-between-class-members](https://github.com/crisp-oss/eslint-plugin-crisp/blob/master/rules/two-lines-between-class-members.js) | Requires exactly two line breaks between class methods | 🟠 |  |  |  |
 | [crisp/variable-names](https://github.com/crisp-oss/eslint-plugin-crisp/blob/master/rules/variable-names.js) | Requires variables defined within a method to start with `_` (ignored in Vue `<script lang="ts">`) | 🟠 | 🟢 |  | 🔵 |
 
