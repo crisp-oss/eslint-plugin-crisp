@@ -196,6 +196,7 @@ export default function configRecommended(pluginCrisp) {
         "crisp/promise-chain-style": "error",
         "crisp/regex-in-constructor": "error",
         "crisp/ternary-parenthesis": "error",
+        "crisp/time-constant-comment": "error",
         "crisp/two-lines-between-class-members": "error",
         "crisp/variable-names": "error",
 

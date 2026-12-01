@@ -45,6 +45,7 @@ import ruleOneSpaceAfterOperator from "./rules/one-space-after-operator.js";
 import rulePromiseChainStyle from "./rules/promise-chain-style.js";
 import ruleRegexInConstructor from "./rules/regex-in-constructor.js";
 import ruleTernaryParenthesis from "./rules/ternary-parenthesis.js";
+import ruleTimeConstantComment from "./rules/time-constant-comment.js";
 import ruleTwoLinesBetweenClassMembers from "./rules/two-lines-between-class-members.js";
 import ruleVariableNames from "./rules/variable-names.js";
 import ruleVueAttributeComma from "./rules/vue-attribute-comma.js";
@@ -133,6 +134,7 @@ const plugin = {
     "promise-chain-style": rulePromiseChainStyle,
     "regex-in-constructor": ruleRegexInConstructor,
     "ternary-parenthesis": ruleTernaryParenthesis,
+    "time-constant-comment": ruleTimeConstantComment,
     "two-lines-between-class-members": ruleTwoLinesBetweenClassMembers,
     "variable-names": ruleVariableNames,
     "vue-attribute-comma": ruleVueAttributeComma,
