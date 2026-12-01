@@ -25,6 +25,7 @@ function isTimeConstantName(name) {
   return (
     name === name.toUpperCase() &&
     name.includes("LENGTH") === false &&
+    name.includes("STATUS") === false &&
     name.split("_").some((segment) => {
       return TIME_NAME_SEGMENTS.has(segment);
     })

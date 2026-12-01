@@ -31,6 +31,10 @@ ruleTester.run("time-constant-comment", rule, {
     "const EXPIRE_LENGTH = 5;",
     "const LENGTH_SECONDS = 5;",
     "const EXPIRE_MAXLENGTH = 5;",
+    // Status constants are not time values
+    "const STATUS_TIMEOUT = 408;",
+    "const REQUEST_STATUS_TIMEOUT = 408;",
+    "const TIMEOUT_STATUS = 408;",
     // Not an integer value
     "const TIMEOUT_SECONDS = 1.5;",
     "const RETRY_DELAY = 1000 / 3;",
