@@ -15,23 +15,22 @@ export default {
   create(context) {
     const groupOrder = [
       "NPM",
+      "PROJECT: LIBRARIES",
       "PROJECT: COMPONENTS",
       "PROJECT: POPUPS",
       "PROJECT: MIXINS",
       "PROJECT: COMPOSABLES",
-      "PROJECT: FACTORIES",
-      "PROJECT: FILTERS",
-      "PROJECT: MANAGERS",
-      "PROJECT: SERVICES",
-      "PROJECT: HELPERS",
-      "PROJECT: PLATFORMS",
-      "PROJECT: LIBRARIES",
-      "PROJECT: COMMONS",
       "PROJECT: STORE",
       "PROJECT: ROUTER",
+      "PROJECT: MANAGERS",
+      "PROJECT: SERVICES",
       "PROJECT: MAIN",
+      "PROJECT: COMMONS",
+      "PROJECT: FILTERS",
+      "PROJECT: HELPERS",
       "PROJECT: BOOTSTRAP",
-      "TYPES",
+      "PROJECT: PLATFORMS",
+      "TYPES"
       // Add any other groups here
     ];
 

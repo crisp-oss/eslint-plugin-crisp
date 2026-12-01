@@ -3,16 +3,25 @@ import createRuleTester, { createVueRuleTester } from "../rule-tester.js";
 
 const ruleTester = createRuleTester();
 
-const additionalGroups = [
-  "PROJECT: FILTERS",
-  "PROJECT: MANAGERS",
-  "PROJECT: SERVICES",
-  "PROJECT: COMMONS",
+const projectGroups = [
+  "PROJECT: LIBRARIES",
+  "PROJECT: COMPONENTS",
+  "PROJECT: POPUPS",
+  "PROJECT: MIXINS",
+  "PROJECT: COMPOSABLES",
   "PROJECT: STORE",
   "PROJECT: ROUTER",
+  "PROJECT: MANAGERS",
+  "PROJECT: SERVICES",
   "PROJECT: MAIN",
-  "PROJECT: BOOTSTRAP"
+  "PROJECT: COMMONS",
+  "PROJECT: FILTERS",
+  "PROJECT: HELPERS",
+  "PROJECT: BOOTSTRAP",
+  "PROJECT: PLATFORMS"
 ];
+
+const groupOrder = ["NPM", ...projectGroups, "TYPES"];
 
 ruleTester.run("import-group-order", rule, {
   valid: [
@@ -56,22 +65,10 @@ ruleTester.run("import-group-order", rule, {
         "import other from \"other\";",
         "// NPM",
         "import dependency from \"dependency\";",
-        "// PROJECT: MANAGERS",
-        "import manager from \"@/managers/manager\";",
-        "// PROJECT: SERVICES",
-        "import service from \"@/services/service\";",
-        "// PROJECT: HELPERS",
-        "import helper from \"@/helpers/helper\";",
-        "// PROJECT: COMMONS",
-        "import config from \"@/commons/config\";",
-        "// PROJECT: STORE",
-        "import store from \"@/store\";",
-        "// PROJECT: ROUTER",
-        "import router from \"@/router\";",
-        "// PROJECT: MAIN",
-        "import app from \"@/App\";",
-        "// PROJECT: BOOTSTRAP",
-        "import api from \"@/bootstrap/api\";",
+        ...projectGroups.flatMap((group, index) => [
+          `// ${group}`,
+          `import value${index} from "module${index}";`
+        ]),
         "// TYPES",
         "import \"./types.js\";"
       ].join("\n")
@@ -115,7 +112,7 @@ ruleTester.run("import-group-order", rule, {
         }
       ]
     },
-    ...[...additionalGroups, "PROJECT: HELPERS", "PROJECT: CUSTOM", "NPM", "NPM: MAIN", "TYPES"].map(group => ({
+    ...[...groupOrder, "PROJECT: CUSTOM", "NPM: MAIN"].map(group => ({
       code: [
         `// ${group}`,
         "import first from \"first\";",
@@ -176,7 +173,7 @@ ruleTester.run("import-group-order", rule, {
         }
       ]
     },
-    ...additionalGroups.map(group => ({
+    ...projectGroups.map(group => ({
       code: [
         "// TYPES",
         "import \"./types.js\";",
@@ -186,6 +183,19 @@ ruleTester.run("import-group-order", rule, {
       errors: [
         {
           message: `Import group '${group}' should be before 'TYPES' group.`
+        }
+      ]
+    })),
+    ...groupOrder.slice(1).map((group, index) => ({
+      code: [
+        `// ${group}`,
+        "import first from \"first\";",
+        `// ${groupOrder[index]}`,
+        "import second from \"second\";"
+      ].join("\n"),
+      errors: [
+        {
+          message: `Import group '${groupOrder[index]}' should be before '${group}' group.`
         }
       ]
     })),
