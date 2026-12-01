@@ -31,6 +31,7 @@ import ruleMultilineCommentEndBackslash from "./rules/multiline-comment-end-back
 import ruleNewlineAfterSwitchCase from "./rules/newline-after-switch-case.js";
 import ruleNoAsync from "./rules/no-async.js";
 import ruleNoExtraLineWithinFunction from "./rules/no-extra-line-within-function.js";
+import ruleNoInitBeforePromiseChain from "./rules/no-init-before-promise-chain.js";
 import ruleNoInlineFunctionInTernary from "./rules/no-inline-function-in-ternary.js";
 import ruleNoNestedPromises from "./rules/no-nested-promises.js";
 import ruleNoUselessTemplateLiterals from "./rules/no-useless-template-literals.js";
@@ -118,6 +119,7 @@ const plugin = {
     "newline-after-switch-case": ruleNewlineAfterSwitchCase,
     "no-async": ruleNoAsync,
     "no-extra-line-within-function": ruleNoExtraLineWithinFunction,
+    "no-init-before-promise-chain": ruleNoInitBeforePromiseChain,
     "no-inline-function-in-ternary": ruleNoInlineFunctionInTernary,
     "no-nested-promises": ruleNoNestedPromises,
     "no-var-in-blocks": ruleNoVarInBlocks,
