@@ -51,10 +51,81 @@ ruleTester.run("no-nested-promises", rule, {
       "function run() {",
       "  return doSomeWork().then(handle);",
       "}"
-    )
+    ),
+    {
+      code: lines(
+        "doSomeWork()",
+        "  .then(() => {",
+        "    return doSomeMoreWork()",
+        "      .then(handle)",
+        "      .then(handleMore);",
+        "  });"
+      ),
+      options: [
+        {
+          allowMaxLines: 3
+        }
+      ]
+    },
+    {
+      code: lines(
+        "doSomeWork()",
+        "  .then(() => {",
+        "    return doSomeMoreWork().then(handle);",
+        "  });"
+      ),
+      options: [
+        {
+          allowMaxLines: 1
+        }
+      ]
+    }
   ],
 
   invalid: [
+    {
+      code: lines(
+        "doSomeWork()",
+        "  .then(() => {",
+        "    return doSomeMoreWork()",
+        "      .then(handle)",
+        "      .then(handleMore)",
+        "      .then(handleEvenMore);",
+        "  });"
+      ),
+      options: [
+        {
+          allowMaxLines: 3
+        }
+      ],
+      errors: [
+        {
+          messageId: "nestedPromise",
+          line: 4
+        }
+      ]
+    },
+    {
+      code: lines(
+        "doSomeWork()",
+        "  .then(() => {",
+        "    return doSomeMoreWork().then(() => {",
+        "      return handle();",
+        "    });",
+        "  });"
+      ),
+      options: [
+        {
+          allowMaxLines: 2
+        }
+      ],
+      errors: [
+        {
+          messageId: "nestedPromise",
+          line: 3
+        }
+      ]
+    },
     {
       code: lines(
         "doSomeWork()",

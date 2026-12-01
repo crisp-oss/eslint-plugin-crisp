@@ -42,6 +42,23 @@ function getChainMethods(firstCall) {
 }
 
 /**
+ * Returns the last link of a chain, starting from its first link
+ */
+function getChainEnd(firstCall) {
+  let call = firstCall;
+
+  while (
+    call.parent.type === "MemberExpression" &&
+    call.parent.object === call &&
+    isChainCall(call.parent.parent) === true
+  ) {
+    call = call.parent.parent;
+  }
+
+  return call;
+}
+
+/**
  * Checks whether a node is located within a callback passed to a promise chain
  */
 function isWithinChainCallback(node) {
@@ -63,11 +80,24 @@ export default {
     type: "suggestion",
     docs: {
       description:
-        "Disallow promise chains nested within the callbacks of another promise chain, except '.catch()'-only chains.",
+        "Disallow promise chains nested within the callbacks of another promise chain, except '.catch()'-only chains and short chains (see 'allowMaxLines').",
       category: "Best Practices",
       recommended: false
     },
-    schema: [],
+    schema: [
+      {
+        type: "object",
+
+        properties: {
+          allowMaxLines: {
+            type: "integer",
+            minimum: 0
+          }
+        },
+
+        additionalProperties: false
+      }
+    ],
     messages: {
       nestedPromise:
         "Do not nest a promise chain within a promise callback; return the promise and continue the outer chain instead."
@@ -75,6 +105,10 @@ export default {
   },
 
   create(context) {
+    // Nested chains spanning up to this many lines are allowed (eg. a short \
+    //   'doWork().then(handle)'), defaults to none
+    const allowMaxLines = context.options[0]?.allowMaxLines ?? 0;
+
     return {
       CallExpression(node) {
         // Only check the first link of each chain, so that a nested chain is \
@@ -92,7 +126,19 @@ export default {
           return method === "catch";
         });
 
-        if (isCatchOnly === false && isWithinChainCallback(node) === true) {
+        if (isCatchOnly === true) {
+          return;
+        }
+
+        // Short nested chains are allowed, as per configuration
+        const chain = getChainEnd(node);
+        const lineCount = chain.loc.end.line - chain.loc.start.line + 1;
+
+        if (lineCount <= allowMaxLines) {
+          return;
+        }
+
+        if (isWithinChainCallback(node) === true) {
           context.report({
             node: node.callee.property,
             messageId: "nestedPromise"
