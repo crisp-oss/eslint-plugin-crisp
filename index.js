@@ -34,6 +34,7 @@ import ruleNoExtraLineWithinFunction from "./rules/no-extra-line-within-function
 import ruleNoInlineFunctionInTernary from "./rules/no-inline-function-in-ternary.js";
 import ruleNoUselessTemplateLiterals from "./rules/no-useless-template-literals.js";
 import ruleNoVarInBlocks from "./rules/no-var-in-blocks.js";
+import ruleObjectMultiline from "./rules/object-multiline.js";
 import ruleNoShortParameters from "./rules/no-short-parameters.js";
 import ruleNoReturnOnlyInterface from "./rules/no-return-only-interface.js";
 import ruleNoSnakeCase from "./rules/no-snake-case.js";
@@ -117,6 +118,7 @@ const plugin = {
     "no-extra-line-within-function": ruleNoExtraLineWithinFunction,
     "no-inline-function-in-ternary": ruleNoInlineFunctionInTernary,
     "no-var-in-blocks": ruleNoVarInBlocks,
+    "object-multiline": ruleObjectMultiline,
     "no-useless-template-literals": ruleNoUselessTemplateLiterals,
     "no-short-parameters": ruleNoShortParameters,
     "no-return-only-interface": ruleNoReturnOnlyInterface,
