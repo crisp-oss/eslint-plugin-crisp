@@ -2,11 +2,14 @@ export default {
   meta: {
     type: "suggestion",
     docs: {
-      description: "Enforce order of import groups",
+      description: "Enforce order and uniqueness of import groups",
       category: "Best Practices",
       recommended: false,
     },
     fixable: null, // This rule is not auto-fixable
+    messages: {
+      duplicateGroup: "Import group '{{groupName}}' must not be repeated.",
+    },
   },
 
   create(context) {
@@ -17,18 +20,29 @@ export default {
       "PROJECT: MIXINS",
       "PROJECT: COMPOSABLES",
       "PROJECT: FACTORIES",
+      "PROJECT: FILTERS",
+      "PROJECT: MANAGERS",
+      "PROJECT: SERVICES",
       "PROJECT: HELPERS",
       "PROJECT: PLATFORMS",
       "PROJECT: LIBRARIES",
+      "PROJECT: COMMONS",
+      "PROJECT: STORE",
+      "PROJECT: ROUTER",
+      "PROJECT: MAIN",
+      "PROJECT: BOOTSTRAP",
       "TYPES",
       // Add any other groups here
     ];
 
     let lastGroupIndex = -1;
     const existingGroups = new Set();
+    const seenGroups = new Set();
+    const checkedComments = new Set();
 
-    function findGroupIndex(comment) {
-      const group = comment.value.trim().toUpperCase();
+    function findGroupIndex(groupName) {
+      // NPM subgroups share the NPM position, but retain their own identities.
+      const group = groupName.startsWith("NPM:") ? "NPM" : groupName;
       return groupOrder.indexOf(group);
     }
 
@@ -56,32 +70,45 @@ export default {
         });
       }
       lastGroupIndex = Math.max(lastGroupIndex, currentGroupIndex);
-      existingGroups.add(groupName);
     }
 
     function isGroupComment(comment) {
+      const value = comment.value.trim().toUpperCase();
       return (
         comment.type === "Line" &&
         (
-          comment.value.trim().startsWith("PROJECT:") ||
-          comment.value.trim().startsWith("NPM") ||
-          comment.value.trim().startsWith("TYPES")
+          value.startsWith("PROJECT:") ||
+          value === "NPM" ||
+          value.startsWith("NPM:") ||
+          value === "TYPES"
         )
       );
     }
 
     function updateAndCheckGroup(node) {
       const comments = context.sourceCode.getCommentsBefore(node);
-      for (let i = comments.length - 1; i >= 0; i--) {
-        const comment = comments[i];
-        if (isGroupComment(comment)) {
-          const groupName = comment.value.trim().toUpperCase();
-          const groupIndex = findGroupIndex(comment);
-          if (groupIndex !== -1) {
-            checkGroupOrder(node, groupIndex, groupName);
-          }
-          break;
+      for (const comment of comments) {
+        if (!isGroupComment(comment) || checkedComments.has(comment.range[0])) {
+          continue;
         }
+        checkedComments.add(comment.range[0]);
+
+        const groupName = comment.value.trim().toUpperCase();
+        if (seenGroups.has(groupName)) {
+          context.report({
+            loc: comment.loc,
+            messageId: "duplicateGroup",
+            data: { groupName },
+          });
+          continue;
+        }
+
+        const groupIndex = findGroupIndex(groupName);
+        if (groupIndex !== -1) {
+          checkGroupOrder(node, groupIndex, groupName);
+          existingGroups.add(groupOrder[groupIndex]);
+        }
+        seenGroups.add(groupName);
       }
     }
 
