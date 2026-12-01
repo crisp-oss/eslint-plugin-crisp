@@ -7,6 +7,8 @@ const TIME_NAME_SEGMENTS = new Set([
   "MILLISECONDS",
   "DELAY",
   "DELAYS",
+  "INTERVAL",
+  "TIMEOUT",
   "AFTER",
   "EXPIRE",
   "EXPIRES"
@@ -22,6 +24,7 @@ const TIME_COMMENT_REGEX =
 function isTimeConstantName(name) {
   return (
     name === name.toUpperCase() &&
+    name.includes("LENGTH") === false &&
     name.split("_").some((segment) => {
       return TIME_NAME_SEGMENTS.has(segment);
     })

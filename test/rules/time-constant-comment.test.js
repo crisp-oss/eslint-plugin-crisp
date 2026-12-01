@@ -10,6 +10,8 @@ ruleTester.run("time-constant-comment", rule, {
     "const TIMEOUT_SECONDS = 90; // 1.5 minutes",
     "const DELAY_MILLISECONDS = 5 * MINUTE_IN_MILLISECONDS; // 5 Minutes",
     "const RETRY_DELAY = 2000; // 2 seconds",
+    "const POLL_INTERVAL = 1000; // 1 second",
+    "const REQUEST_TIMEOUT = 5000; // 5 seconds",
     "const EXPIRE_AFTER = 3600; // 1 hour",
     "const SESSION_EXPIRES = 86400; // 1 day",
     "const LINK_EXPIRES = 604800; // 1 week",
@@ -24,6 +26,11 @@ ruleTester.run("time-constant-comment", rule, {
     "const MAX_RETRIES = 3;",
     "const DELAYED_QUEUE = 1;",
     "const AFTERNOON_HOUR = 14;",
+    // Length constants are not time values
+    "const CARD_EXPIRE_LENGTH = 5; // MM/YY",
+    "const EXPIRE_LENGTH = 5;",
+    "const LENGTH_SECONDS = 5;",
+    "const EXPIRE_MAXLENGTH = 5;",
     // Not an integer value
     "const TIMEOUT_SECONDS = 1.5;",
     "const RETRY_DELAY = 1000 / 3;",
@@ -38,6 +45,22 @@ ruleTester.run("time-constant-comment", rule, {
   ],
 
   invalid: [
+    {
+      code: "const POLL_INTERVAL = 1000;",
+      errors: [
+        {
+          messageId: "missingComment"
+        }
+      ]
+    },
+    {
+      code: "const REQUEST_TIMEOUT = 5000;",
+      errors: [
+        {
+          messageId: "missingComment"
+        }
+      ]
+    },
     {
       code: "const SECOND_IN_MILLISECONDS = 1000;",
       errors: [
