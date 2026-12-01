@@ -162,6 +162,7 @@ export default function configRecommended(pluginCrisp) {
         "crisp/align-comments": "error",
         "crisp/consecutive-line-comments": "error",
         "crisp/arrow-block-newline": "error",
+        "crisp/assignment-parenthesis": "error",
         "crisp/const": "error",
         "crisp/constructor-variables": "error",
         "crisp/enforce-optional": "error",

@@ -5,6 +5,7 @@ import configRecommendedVueTS from "./recommended-vue-ts.js";
 
 import ruleAlignComments from "./rules/align-comments.js";
 import ruleArrowBlockNewline from "./rules/arrow-block-newline.js";
+import ruleAssignmentParenthesis from "./rules/assignment-parenthesis.js";
 import ruleConsecutiveLineComments from "./rules/consecutive-line-comments.js";
 import ruleConst from "./rules/const.js";
 import ruleConstructorVariables from "./rules/constructor-variables.js";
@@ -94,6 +95,7 @@ const plugin = {
   rules: {
     "align-comments": ruleAlignComments,
     "arrow-block-newline": ruleArrowBlockNewline,
+    "assignment-parenthesis": ruleAssignmentParenthesis,
     "consecutive-line-comments": ruleConsecutiveLineComments,
     "const": ruleConst,
     "constructor-variables": ruleConstructorVariables,
