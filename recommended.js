@@ -287,6 +287,15 @@ export default function configRecommended(pluginCrisp) {
         // Crisp JSON rules
         "crisp/json-block-spacing": "error"
       }
+    },
+
+    {
+      // Disable stringent JSON rules for auto-generated JSON files at root (eg. 'package.json')
+      files: ["*.json"],
+
+      rules: {
+        "crisp/json-block-spacing": "off"
+      }
     }
   ];
 }

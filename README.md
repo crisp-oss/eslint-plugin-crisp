@@ -74,7 +74,7 @@ Each item has emojis denoting:
 
 | Name | Description | 🟠 | 🟢 | 🟣 | 🔵 |
 | :- | :- | :- | :- | :- | :- |
-| [crisp/json-block-spacing](https://github.com/crisp-oss/eslint-plugin-crisp/blob/master/rules/json-block-spacing.js) | Requires a blank line between JSON properties when either of them spans multiple lines | 🟠 | 🟢 |  |  |
+| [crisp/json-block-spacing](https://github.com/crisp-oss/eslint-plugin-crisp/blob/master/rules/json-block-spacing.js) | Requires a blank line between JSON properties when either of them spans multiple lines (not applied to root JSON files, eg. `package.json`) | 🟠 | 🟢 |  |  |
 
 #### General TS rules
 
