@@ -71,6 +71,7 @@ export default function configRecommendedVue(pluginCrisp) {
         "eqeqeq": "error",
         "eol-last": "error",
         "for-direction": "error",
+        "function-paren-newline": ["error", "consistent"],
         "indent": [
           "error",
           2,

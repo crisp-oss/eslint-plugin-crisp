@@ -102,6 +102,7 @@ Each item has emojis denoting:
 | [eqeqeq](https://eslint.org/docs/latest/rules/eqeqeq) | Requires the use of `===` and `!==` | 🟠 | 🟢 | 🟣 | 🔵 |
 | [eol-last](https://eslint.org/docs/latest/rules/eol-last) | Requires newline at the end of files | 🟠 | 🟢 | 🟣 | 🔵 |
 | [for-direction](https://eslint.org/docs/latest/rules/for-direction) | Prevents for-loops to have stop condition that can never be reached | 🟠 | 🟢 | 🟣 | 🔵 |
+| [function-paren-newline](https://eslint.org/docs/latest/rules/function-paren-newline) | Requires consistent line breaks after opening and before closing function parentheses | 🟠 | 🟢 |  |  |
 | [indent](https://eslint.org/docs/latest/rules/indent) | Enforces 2-space indentation, and specific indentation levels for some nodes | 🟠 | 🟢 | 🟣 | 🔵 |
 | [key-spacing](https://eslint.org/docs/latest/rules/key-spacing) | Requires no space before property colons and one space after | 🟠 | 🟢 | 🟣 | 🔵 |
 | [keyword-spacing](https://eslint.org/docs/latest/rules/keyword-spacing) | Enforces consistent spacing before and after keywords | 🟠 | 🟢 | 🟣 | 🔵 |
