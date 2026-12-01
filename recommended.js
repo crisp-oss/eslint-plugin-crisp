@@ -192,6 +192,7 @@ export default function configRecommended(pluginCrisp) {
             "checkColon": false
           }
         ],
+        "crisp/promise-chain-style": "error",
         "crisp/regex-in-constructor": "error",
         "crisp/ternary-parenthesis": "error",
         "crisp/two-lines-between-class-members": "error",

@@ -41,6 +41,7 @@ import ruleNoReturnOnlyInterface from "./rules/no-return-only-interface.js";
 import ruleNoSnakeCase from "./rules/no-snake-case.js";
 import ruleNoUnderscorePrefix from "./rules/no-underscore-prefix.js";
 import ruleOneSpaceAfterOperator from "./rules/one-space-after-operator.js";
+import rulePromiseChainStyle from "./rules/promise-chain-style.js";
 import ruleRegexInConstructor from "./rules/regex-in-constructor.js";
 import ruleTernaryParenthesis from "./rules/ternary-parenthesis.js";
 import ruleTwoLinesBetweenClassMembers from "./rules/two-lines-between-class-members.js";
@@ -127,6 +128,7 @@ const plugin = {
     "no-snake-case": ruleNoSnakeCase,
     "no-underscore-prefix": ruleNoUnderscorePrefix,
     "one-space-after-operator": ruleOneSpaceAfterOperator,
+    "promise-chain-style": rulePromiseChainStyle,
     "regex-in-constructor": ruleRegexInConstructor,
     "ternary-parenthesis": ruleTernaryParenthesis,
     "two-lines-between-class-members": ruleTwoLinesBetweenClassMembers,
