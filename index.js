@@ -25,6 +25,7 @@ import ruleJsdocNoParamReturn from "./rules/jsdoc-no-param-return.js";
 import ruleJsdocRequireDescriptionUppercase from "./rules/jsdoc-require-description-uppercase.js";
 import ruleJsdocDescriptionLength from "./rules/jsdoc-description-length.js";
 import ruleJsdocTypedefAlign from "./rules/jsdoc-typedef-align.js";
+import ruleJsonBlockSpacing from "./rules/json-block-spacing.js";
 import ruleJsdocPromiseChainVariables from "./rules/jsdoc-promise-chain-variables.js";
 import ruleLoggerArguments from "./rules/logger-arguments.js";
 import ruleMethodsNaming from "./rules/methods-naming.js";
@@ -117,6 +118,7 @@ const plugin = {
     "jsdoc-description-length": ruleJsdocDescriptionLength,
     "jsdoc-typedef-align": ruleJsdocTypedefAlign,
     "jsdoc-promise-chain-variables": ruleJsdocPromiseChainVariables,
+    "json-block-spacing": ruleJsonBlockSpacing,
     "logger-arguments": ruleLoggerArguments,
     "methods-naming": ruleMethodsNaming,
     "methods-ordering": ruleMethodsOrdering,

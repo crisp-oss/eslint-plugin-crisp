@@ -434,7 +434,8 @@ export default function configRecommendedVue(pluginCrisp) {
       },
 
       plugins: {
-        jsonc: pluginJSONC
+        jsonc: pluginJSONC,
+        crisp: pluginCrisp
       },
 
       rules: {
@@ -442,7 +443,10 @@ export default function configRecommendedVue(pluginCrisp) {
           "beforeColon": false,
           "afterColon": true,
           "mode": "strict"
-        }]
+        }],
+
+        // Crisp JSON rules
+        "crisp/json-block-spacing": "error"
       }
     }
   ];

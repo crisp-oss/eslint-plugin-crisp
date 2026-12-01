@@ -273,7 +273,8 @@ export default function configRecommended(pluginCrisp) {
       },
 
       plugins: {
-        jsonc: pluginJSONC
+        jsonc: pluginJSONC,
+        crisp: pluginCrisp
       },
 
       rules: {
@@ -281,7 +282,10 @@ export default function configRecommended(pluginCrisp) {
           "beforeColon": false,
           "afterColon": true,
           "mode": "strict"
-        }]
+        }],
+
+        // Crisp JSON rules
+        "crisp/json-block-spacing": "error"
       }
     }
   ];

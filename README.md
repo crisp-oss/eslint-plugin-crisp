@@ -70,6 +70,12 @@ Each item has emojis denoting:
 | :- | :- | :- | :- | :- | :- |
 | [jsonc/key-spacing](https://ota-meshi.github.io/eslint-plugin-jsonc/rules/key-spacing.html) | Requires no space before property colons and one space after in all JSON files | 🟠 | 🟢 |  |  |
 
+#### Crisp JSON rules
+
+| Name | Description | 🟠 | 🟢 | 🟣 | 🔵 |
+| :- | :- | :- | :- | :- | :- |
+| [crisp/json-block-spacing](https://github.com/crisp-oss/eslint-plugin-crisp/blob/master/rules/json-block-spacing.js) | Requires a blank line between JSON properties when either of them spans multiple lines | 🟠 | 🟢 |  |  |
+
 #### General TS rules
 
 | Name | Description | 🟠 | 🟢 | 🟣 | 🔵 |
