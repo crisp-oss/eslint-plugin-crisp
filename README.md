@@ -210,6 +210,7 @@ Each item has emojis denoting:
 | [crisp/jsdoc-require-description-uppercase](https://github.com/crisp-oss/eslint-plugin-crisp/blob/master/rules/jsdoc-require-description-uppercase.js) | Requires descriptions to start with an uppercase character | 🟠 | 🟢 |  | 🔵 |
 | [crisp/jsdoc-description-length](https://github.com/crisp-oss/eslint-plugin-crisp/blob/master/rules/jsdoc-description-length.js) | Enforces a maximum length for JSDoc descriptions | 🟠 | 🟢 | 🟣 | 🔵 |
 | [crisp/jsdoc-typedef-align](https://github.com/crisp-oss/eslint-plugin-crisp/blob/master/rules/jsdoc-typedef-align.js) | Enforces alignment of multiline `@typedef` and `@property` definitions | 🟠 | 🟢 |  | 🔵 |
+| [crisp/jsdoc-promise-chain-variables](https://github.com/crisp-oss/eslint-plugin-crisp/blob/master/rules/jsdoc-promise-chain-variables.js) | Requires variables declared before a function returns a `Promise.resolve()` chain to each have their own `let`, a `/** @type {…} */` JSDoc, and no blank lines between them | 🟠 |  |  |  |
 | [crisp/jsdoc-no-param-return](https://github.com/crisp-oss/eslint-plugin-crisp/blob/master/rules/jsdoc-no-param-return.js) | Forbids `@param` and `@return` tags in JSDoc, relying on the TypeScript signature instead (applies to both TS and Vue files in `recommended-vue-ts`) |  |  | 🟣 | 🔵 |
 
 #### General Vue rules

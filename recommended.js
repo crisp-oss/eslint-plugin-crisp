@@ -256,7 +256,8 @@ export default function configRecommended(pluginCrisp) {
         "crisp/jsdoc-enforce-classdesc": "error",
         "crisp/jsdoc-require-description-uppercase": "error",
         "crisp/jsdoc-description-length": "error",
-        "crisp/jsdoc-typedef-align": "error"
+        "crisp/jsdoc-typedef-align": "error",
+        "crisp/jsdoc-promise-chain-variables": "error"
       }
     },
 
