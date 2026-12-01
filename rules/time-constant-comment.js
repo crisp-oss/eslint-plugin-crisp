@@ -14,7 +14,7 @@ const TIME_NAME_SEGMENTS = new Set([
 
 // A number followed by a time unit (eg. '1 second', '30 minutes', '1.5 hours')
 const TIME_COMMENT_REGEX =
-  /(?:^|[^\w.])\d+(?:\.\d+)?\s*(?:second|minute|hour|day|month|year)s?\b/i;
+  /(?:^|[^\w.])\d+(?:\.\d+)?\s*(?:second|minute|hour|day|week|month|year)s?\b/i;
 
 /**
  * Checks whether a constant name denotes a time value
