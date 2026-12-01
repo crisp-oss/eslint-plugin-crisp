@@ -13,6 +13,8 @@ ruleTester.run("time-constant-comment", rule, {
     "const EXPIRE_AFTER = 3600; // 1 hour",
     "const SESSION_EXPIRES = 86400; // 1 day",
     "const LINK_EXPIRES = 604800; // 1 week",
+    "const RETRY_DELAY = 500; // 500 milliseconds",
+    "const TICK_MILLISECONDS = 1; // 1 millisecond",
     "const TOKEN_EXPIRES = 1209600; // 2 weeks",
     "const EXPIRE_SECONDS = 2592000; /* 30 days */",
     "const CACHE_SECONDS = 31536000; // Cache for 1year",
