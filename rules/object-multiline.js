@@ -8,7 +8,7 @@ export default {
     fixable: "whitespace",
     docs: {
       description:
-        "Require object literals, and arrays containing object literals, to span multiple lines.",
+        "Require object literals, and arrays containing object literals at any depth, to span multiple lines.",
       category: "Stylistic Issues",
       recommended: false
     },
@@ -83,8 +83,18 @@ export default {
       });
     }
 
+    // Arrays containing an object literal anywhere within their elements \
+    //   (eg. '[f({ a: 1 })]'), filled as object literals get visited
+    const arraysWithObjects = new Set();
+
     return {
       ObjectExpression(node) {
+        for (let ancestor = node.parent; ancestor; ancestor = ancestor.parent) {
+          if (ancestor.type === "ArrayExpression") {
+            arraysWithObjects.add(ancestor);
+          }
+        }
+
         // A single spread member (eg. '{ ...object }') may stay on one line
         if (
           node.properties.length === 1 &&
@@ -96,12 +106,8 @@ export default {
         check(node, node.properties, "objectMultiline");
       },
 
-      ArrayExpression(node) {
-        const hasObject = node.elements.some((element) => {
-          return element?.type === "ObjectExpression";
-        });
-
-        if (hasObject === true) {
+      "ArrayExpression:exit"(node) {
+        if (arraysWithObjects.has(node) === true) {
           check(
             node,
             node.elements.filter((element) => element !== null),

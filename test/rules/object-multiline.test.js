@@ -28,7 +28,10 @@ ruleTester.run("object-multiline", rule, {
       "];"
     ),
     lines("call({", "  a: true", "});"),
-    lines("const value = [", "  \"a\",", "  {", "    a: true", "  }", "];")
+    lines("const value = [", "  \"a\",", "  {", "    a: true", "  }", "];"),
+    lines("const value = [", "  f({", "    a: true", "  })", "];"),
+    lines("const value = [", "  [", "    \"a\",", "    {", "      a: true", "    }", "  ]", "];"),
+    "const value = [f(a), [1, 2]];"
   ],
 
   invalid: [
@@ -98,6 +101,27 @@ ruleTester.run("object-multiline", rule, {
         },
         {
           messageId: "objectMultiline"
+        }
+      ]
+    },
+    {
+      code: "const value = [f({\n  a: true\n})];",
+      output: lines("const value = [", "f({", "  a: true", "})", "];"),
+      errors: [
+        {
+          messageId: "arrayMultiline"
+        }
+      ]
+    },
+    {
+      code: "const value = [[\"a\", { ...object }]];",
+      output: lines("const value = [", "[\"a\", { ...object }]", "];"),
+      errors: [
+        {
+          messageId: "arrayMultiline"
+        },
+        {
+          messageId: "arrayMultiline"
         }
       ]
     },
