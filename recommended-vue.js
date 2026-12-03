@@ -207,7 +207,7 @@ export default function configRecommendedVue(pluginCrisp) {
           }
         ],
         "crisp/regex-in-constructor": "error",
-        "crisp/ternary-operator-linebreak": "error",
+        "crisp/ternary-operator-style": "error",
         "crisp/ternary-parenthesis": "error",
         "crisp/time-constant-comment": "error",
         "crisp/variable-names": "error",
