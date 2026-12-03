@@ -27,6 +27,7 @@ import ruleJsdocDescriptionLength from "./rules/jsdoc-description-length.js";
 import ruleJsdocTypedefAlign from "./rules/jsdoc-typedef-align.js";
 import ruleJsonBlockSpacing from "./rules/json-block-spacing.js";
 import ruleJsdocPromiseChainVariables from "./rules/jsdoc-promise-chain-variables.js";
+import ruleLocalFunctionPrefix from "./rules/local-function-prefix.js";
 import ruleLoggerArguments from "./rules/logger-arguments.js";
 import ruleMethodsNaming from "./rules/methods-naming.js";
 import ruleMethodsOrdering from "./rules/methods-ordering.js";
@@ -119,6 +120,7 @@ const plugin = {
     "jsdoc-typedef-align": ruleJsdocTypedefAlign,
     "jsdoc-promise-chain-variables": ruleJsdocPromiseChainVariables,
     "json-block-spacing": ruleJsonBlockSpacing,
+    "local-function-prefix": ruleLocalFunctionPrefix,
     "logger-arguments": ruleLoggerArguments,
     "methods-naming": ruleMethodsNaming,
     "methods-ordering": ruleMethodsOrdering,
