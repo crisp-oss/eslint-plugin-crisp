@@ -191,6 +191,7 @@ export default function configRecommendedTS(pluginCrisp) {
           }
         ],
         "crisp/regex-in-constructor": "error",
+        "crisp/ternary-operator-linebreak": "error",
         "crisp/ternary-parenthesis": "error",
 
         // Crisp JSDoc rules
