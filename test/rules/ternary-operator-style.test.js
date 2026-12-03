@@ -33,10 +33,22 @@ const objectOutput = `const result = (
     }
     : null
 );`;
+const nestedCases = [
+  "const result = primary\n  ? (secondary)\n      ? first\n      : second\n  : third;",
+  "const result = primary\n  ? first\n  : (secondary)\n      ? second\n      : third;",
+  "const result = primary\n  ? ((secondary)\n      ? first\n      : second)\n  : third;",
+  "const result = primary\n  ? (secondary\n      ? first\n      : second)\n  : third;",
+  "const result = primary\n  ? !secondary\n      ? first\n      : second\n  : third;",
+  "const result = (primary === 1)\n  ? first\n  : (secondary === 2)\n      ? second\n      : third;"
+];
+const misalignNested = code => code.replaceAll("\n      ?", "\n    ?")
+  .replaceAll("\n      :", "\n    :");
 
 ruleTester.run("ternary-operator-style", rule, {
   valid: [
     objectOutput,
+    ...nestedCases,
+    "const result = primary\n  ? (secondary)\n      ? (third)\n          ? first\n          : second\n      : fourth\n  : fifth;",
     "const result = ready ? first : second;",
     "const result = ready\n  ? first\n  : second;",
     "const result = (ready &&\n  enabled) ? first : second;",
@@ -47,12 +59,17 @@ ruleTester.run("ternary-operator-style", rule, {
     "const result = ((\n  ready && enabled\n)) ? first : second;",
     "const result = first +\n  second;",
     "const result = ready\n  ? { value: first }\n  : { value: second };",
-    "const result = ready\n  ? (other\n    ? first\n    : second)\n  : third;",
+    "const result = ready\n  ? (other\n      ? first\n      : second)\n  : third;",
     "const result = ready // condition\n  ? first\n  : second;",
     "const result = ready\n  ? /* choice */ first\n  : second;"
   ],
 
   invalid: [
+    ...nestedCases.map(code => ({
+      code: misalignNested(code),
+      output: code,
+      errors: [indentError, indentError]
+    })),
     {
       code: "const result = (\n  ready && enabled\n) ?\n  first : second;",
       output: "const result = (\n  ready && enabled\n)\n  ? first\n  : second;",
@@ -95,7 +112,7 @@ ruleTester.run("ternary-operator-style", rule, {
     },
     {
       code: "const result = ready ?\n  (other ?\n    first :\n    second) :\n  third;",
-      output: "const result = ready\n  ? (other\n    ? first\n    : second)\n  : third;",
+      output: "const result = ready\n  ? (other\n      ? first\n      : second)\n  : third;",
       errors: [error, error, error, error]
     },
     {
@@ -204,6 +221,11 @@ createVueRuleTester().run("ternary-operator-style in Vue scripts", rule, {
 
 test("ternary alignment autofixes consistently with preset indentation", () => {
   const cases = [
+    ...nestedCases.map(code => [misalignNested(code), code]),
+    [
+      "const result = ready ?\n  (other ?\n    first :\n    second) :\n  third;",
+      "const result = ready\n  ? (other\n      ? first\n      : second)\n  : third;"
+    ],
     [
       objectInput,
       objectOutput,

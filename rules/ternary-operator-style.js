@@ -125,7 +125,27 @@ export default {
           end = sourceCode.getTokenAfter(end);
         }
 
-        const expectedIndent = `${indentation(start.loc.start.line)}  `;
+        let conditionIndent = indentation(start.loc.start.line).length;
+        const parent = node.parent;
+
+        if (
+          parent?.type === "ConditionalExpression" &&
+          (parent.consequent === node || parent.alternate === node)
+        ) {
+          const parentOperator = parent.consequent === node
+            ? sourceCode.getTokenAfter(parent.test, token => token.value === "?")
+            : sourceCode.getTokenAfter(parent.consequent, token => token.value === ":");
+          const branchStart = sourceCode.getTokenAfter(parentOperator);
+
+          if (
+            branchStart.type === "Punctuator" &&
+            branchStart.loc.start.line === start.loc.start.line
+          ) {
+            conditionIndent += 2;
+          }
+        }
+
+        const expectedIndent = " ".repeat(conditionIndent + 2);
         const colon = sourceCode.getTokenAfter(node.consequent, token => token.value === ":");
         const tokens = sourceCode.getTokens(node, { includeComments: true }).filter(
           token => token.loc.start.line < token.loc.end.line
