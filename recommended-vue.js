@@ -241,6 +241,7 @@ export default function configRecommendedVue(pluginCrisp) {
           "error",
 
           {
+            "reportTagGroupSpacing": false,
             "tagSequence": [
               {
                 "tags": [
