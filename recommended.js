@@ -298,10 +298,11 @@ export default function configRecommended(pluginCrisp) {
     },
 
     {
-      // Disable stringent JSON rules for auto-generated JSON files at root (eg. 'package.json')
+      // Disable stringent JSON rules for auto-generated JSON files at root (eg. \
+      //   'package.json'), and in hidden folders at any depth (eg. '.vscode/')
       files: [
         "*.json",
-        ".*/**/*.json"
+        "**/.*/**/*.json"
       ],
 
       rules: {
