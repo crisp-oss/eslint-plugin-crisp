@@ -48,6 +48,7 @@ import ruleNoUnderscorePrefix from "./rules/no-underscore-prefix.js";
 import ruleOneSpaceAfterOperator from "./rules/one-space-after-operator.js";
 import rulePromiseChainStyle from "./rules/promise-chain-style.js";
 import ruleRegexInConstructor from "./rules/regex-in-constructor.js";
+import ruleTernaryOperatorStyle from "./rules/ternary-operator-style.js";
 import ruleTernaryParenthesis from "./rules/ternary-parenthesis.js";
 import ruleTimeConstantComment from "./rules/time-constant-comment.js";
 import ruleTwoLinesBetweenClassMembers from "./rules/two-lines-between-class-members.js";
@@ -141,6 +142,7 @@ const plugin = {
     "one-space-after-operator": ruleOneSpaceAfterOperator,
     "promise-chain-style": rulePromiseChainStyle,
     "regex-in-constructor": ruleRegexInConstructor,
+    "ternary-operator-style": ruleTernaryOperatorStyle,
     "ternary-parenthesis": ruleTernaryParenthesis,
     "time-constant-comment": ruleTimeConstantComment,
     "two-lines-between-class-members": ruleTwoLinesBetweenClassMembers,
