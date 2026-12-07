@@ -176,6 +176,7 @@ export default function configRecommended(pluginCrisp) {
         "crisp/multiline-comment-end-backslash": "error",
         "crisp/newline-after-switch-case": "error",
         "crisp/no-async": "error",
+        "crisp/no-camel-case": "error",
         "crisp/no-extra-line-within-function": "error",
         "crisp/no-init-before-promise-chain": "error",
         "crisp/no-inline-function-in-ternary": "error",

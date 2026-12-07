@@ -34,6 +34,7 @@ import ruleMethodsOrdering from "./rules/methods-ordering.js";
 import ruleMultilineCommentEndBackslash from "./rules/multiline-comment-end-backslash.js";
 import ruleNewlineAfterSwitchCase from "./rules/newline-after-switch-case.js";
 import ruleNoAsync from "./rules/no-async.js";
+import ruleNoCamelCase from "./rules/no-camel-case.js";
 import ruleNoExtraLineWithinFunction from "./rules/no-extra-line-within-function.js";
 import ruleNoInitBeforePromiseChain from "./rules/no-init-before-promise-chain.js";
 import ruleNoInlineFunctionInTernary from "./rules/no-inline-function-in-ternary.js";
@@ -128,6 +129,7 @@ const plugin = {
     "multiline-comment-end-backslash": ruleMultilineCommentEndBackslash,
     "newline-after-switch-case": ruleNewlineAfterSwitchCase,
     "no-async": ruleNoAsync,
+    "no-camel-case": ruleNoCamelCase,
     "no-extra-line-within-function": ruleNoExtraLineWithinFunction,
     "no-init-before-promise-chain": ruleNoInitBeforePromiseChain,
     "no-inline-function-in-ternary": ruleNoInlineFunctionInTernary,
