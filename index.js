@@ -55,6 +55,7 @@ import ruleTernaryOperatorStyle from "./rules/ternary-operator-style.js";
 import ruleTernaryParenthesis from "./rules/ternary-parenthesis.js";
 import ruleTimeConstantComment from "./rules/time-constant-comment.js";
 import ruleTwoLinesBetweenClassMembers from "./rules/two-lines-between-class-members.js";
+import ruleTypesBlockOrder from "./rules/types-block-order.js";
 import ruleVariableNames from "./rules/variable-names.js";
 import ruleVueAttributeComma from "./rules/vue-attribute-comma.js";
 import ruleVueAttributeLinebreak from "./rules/vue-attribute-linebreak.js";
@@ -152,6 +153,7 @@ const plugin = {
     "ternary-parenthesis": ruleTernaryParenthesis,
     "time-constant-comment": ruleTimeConstantComment,
     "two-lines-between-class-members": ruleTwoLinesBetweenClassMembers,
+    "types-block-order": ruleTypesBlockOrder,
     "variable-names": ruleVariableNames,
     "vue-attribute-comma": ruleVueAttributeComma,
     "vue-attribute-linebreak": ruleVueAttributeLinebreak,

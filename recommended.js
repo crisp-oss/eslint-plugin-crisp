@@ -211,6 +211,7 @@ export default function configRecommended(pluginCrisp) {
         "crisp/constants-comments": "error",
         "crisp/contextual-comment-syntax": "error",
         "crisp/two-lines-between-class-members": "error",
+        "crisp/types-block-order": "error",
         "crisp/variable-names": "error",
 
         // General JSDoc rules
