@@ -12,6 +12,10 @@ const FINAL_PUNCTUATION_REGEX = /[.!?]$/;
 
 const DEFAULT_MAX_RATIO = 0.3;
 
+// Number of contextual comments always allowed, regardless of the ratio \
+//   (eg. files with a single notice and few regular comments)
+const DEFAULT_RATIO_CUTOFF = 3;
+
 /**
  * Groups consecutive '//' comments chained with a trailing '\' into logical \
  *   comments (eg. a multi-line notice counts as a single comment)
@@ -58,6 +62,11 @@ export default {
           type: "number",
           minimum: 0,
           maximum: 1
+        },
+
+        ratioCutoff: {
+          type: "integer",
+          minimum: 0
         }
       },
       additionalProperties: false
@@ -74,6 +83,7 @@ export default {
   create(context) {
     const options = context.options[0] || {};
     const maxRatio = options.maxRatio ?? DEFAULT_MAX_RATIO;
+    const ratioCutoff = options.ratioCutoff ?? DEFAULT_RATIO_CUTOFF;
     const sourceCode = context.sourceCode;
 
     return {
@@ -122,7 +132,7 @@ export default {
         }
 
         if (
-          contextualGroups.length > 0 &&
+          contextualGroups.length > ratioCutoff &&
           contextualGroups.length / groups.length > maxRatio
         ) {
           context.report({

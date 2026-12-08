@@ -68,6 +68,41 @@ ruleTester.run("contextual-comment-syntax", rule, {
     // Labels in the middle of a comment are not contextual comments
     "// This is a Notice: without dot\nrun();\n",
 
+    // Up to 3 contextual comments ignore the ratio (cut-off)
+    LISTING_EXAMPLE,
+    "// Notice: first.\nrun();\n",
+    "// Notice: first.\n" +
+      "run();\n" +
+      "// Important: second.\n" +
+      "run();\n" +
+      "// Notice #1: third.\n" +
+      "// Notice #2: fourth, but cut-off exceeded below 30%.\n" +
+      "run();\n" +
+      filler(10),
+    "// Notice: first.\n" +
+      "run();\n" +
+      "// Important: second.\n" +
+      "run();\n" +
+      "// Notice: third.\n" +
+      "run();\n",
+
+    // Custom cut-off
+    {
+      code: "// Notice: first.\n" +
+        "run();\n" +
+        "// Notice: second.\n" +
+        "run();\n" +
+        "// Notice: third.\n" +
+        "run();\n" +
+        "// Notice: fourth.\n" +
+        "run();\n",
+      options: [
+        {
+          ratioCutoff: 4
+        }
+      ]
+    },
+
     // Custom ratio
     {
       code: "// Notice: allowed.\nrun();\n",
@@ -138,44 +173,51 @@ ruleTester.run("contextual-comment-syntax", rule, {
       ]
     },
 
-    // Real-world notice alone in a file (1 of 2, above 30%)
-    {
-      code: LISTING_EXAMPLE,
-      errors: [
-        {
-          message: "Too many contextual comments ('Notice:', 'Important:'): 1 of 2 '//' comments (50%), above the 30% limit.",
-          line: 2
-        }
-      ]
-    },
-
-    // Too many contextual comments (2 of 3, above 30%)
+    // Too many contextual comments (4 of 5, above the cut-off and 30%)
     {
       code: "// Notice: first.\n" +
         "run();\n" +
         "// Important: second.\n" +
         "run();\n" +
+        "// Notice: third.\n" +
+        "run();\n" +
+        "// Important: fourth.\n" +
+        "run();\n" +
         "// Regular comment\n" +
         "run();\n",
       errors: [
         {
-          message: "Too many contextual comments ('Notice:', 'Important:'): 2 of 3 '//' comments (67%), above the 30% limit.",
+          message: "Too many contextual comments ('Notice:', 'Important:'): 4 of 5 '//' comments (80%), above the 30% limit.",
           line: 1
         }
       ]
     },
 
-    // Custom ratio
+    // Custom ratio and cut-off
     {
       code: filler(3) + "// Notice: first.\nrun();\n",
       options: [
         {
-          maxRatio: 0.2
+          maxRatio: 0.2,
+          ratioCutoff: 0
         }
       ],
       errors: [
         {
           message: "Too many contextual comments ('Notice:', 'Important:'): 1 of 4 '//' comments (25%), above the 20% limit."
+        }
+      ]
+    },
+    {
+      code: "// Notice: first.\nrun();\n// Notice: second.\nrun();\n",
+      options: [
+        {
+          ratioCutoff: 1
+        }
+      ],
+      errors: [
+        {
+          message: "Too many contextual comments ('Notice:', 'Important:'): 2 of 2 '//' comments (100%), above the 30% limit."
         }
       ]
     }
