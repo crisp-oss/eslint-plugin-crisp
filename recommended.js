@@ -203,6 +203,7 @@ export default function configRecommended(pluginCrisp) {
             "checkColon": false
           }
         ],
+        "crisp/private-methods-order": "error",
         "crisp/promise-chain-style": "error",
         "crisp/regex-in-constructor": "error",
         "crisp/ternary-operator-style": "error",
