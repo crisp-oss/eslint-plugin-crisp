@@ -7,6 +7,9 @@ const DIRECTIVE_COMMENT_REGEX =
 
 const CONTINUATION_REGEX = /\\\s*$/;
 
+// Final punctuation (a dot, or an equivalent '!' or '?')
+const FINAL_PUNCTUATION_REGEX = /[.!?]$/;
+
 const DEFAULT_MAX_RATIO = 0.3;
 
 /**
@@ -62,7 +65,7 @@ export default {
 
     messages: {
       missingFinalDot:
-        "'{{ label }}' comments must end with a final dot.",
+        "'{{ label }}' comments must end with a final dot (or '!' / '?').",
       tooManyContextual:
         "Too many contextual comments ('Notice:', 'Important:'): {{ count }} of {{ total }} '//' comments ({{ percent }}%), above the {{ maxPercent }}% limit."
     }
@@ -94,11 +97,12 @@ export default {
 
           contextualGroups.push(group);
 
-          // The final dot is expected at the end of the last line
+          // The final dot (or '!' / '?') is expected at the end of the \
+          //   last line
           const lastComment = group.at(-1);
           const text = lastComment.value.trimEnd();
 
-          if (!text.endsWith(".")) {
+          if (!FINAL_PUNCTUATION_REGEX.test(text)) {
             context.report({
               loc: lastComment.loc,
               messageId: "missingFinalDot",

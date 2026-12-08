@@ -6,19 +6,20 @@ const IMPORT_TAG_REGEX = /@import\b/;
 const TYPEDEF_TAG_REGEX = /@(?:typedef|callback)\b/;
 const IMPORT_SOURCE_REGEX = /\bfrom\s+["']([^"']+)["']/;
 
-// File paths (eg. './x', '../x', '/x')
-const FILE_PATH_SOURCE_REGEX = /^(?:\.{1,2}\/|\/)/;
+// Project alias paths (eg. '@/i18n.js') and file paths (eg. './x', '../x', \
+//   '/x'), as opposed to scoped packages (eg. '@crisp-im/library')
+const LOCAL_SOURCE_REGEX = /^(?:@\/|\.{1,2}\/|\/)/;
 
 // Groups, in their expected order
 const GROUP_PACKAGE = 0;
 const GROUP_HASH = 1;
-const GROUP_AT = 2;
+const GROUP_LOCAL = 2;
 const GROUP_TYPEDEF = 3;
 
 const GROUP_NAMES = [
   "package imports",
   "'#' imports",
-  "'@' and file path imports",
+  "'@/' and file path imports",
   "type definitions"
 ];
 
@@ -52,13 +53,13 @@ function getGroup(comment) {
       return GROUP_HASH;
     }
 
-    // Sources starting with '@' (eg. '@/i18n.js', '@crisp-im/library'), \
-    //   or file paths (eg. './helper.js')
-    if (source.startsWith("@") || FILE_PATH_SOURCE_REGEX.test(source)) {
-      return GROUP_AT;
+    // Sources starting with '@/' (eg. '@/i18n.js'), or file paths (eg. \
+    //   './helper.js')
+    if (LOCAL_SOURCE_REGEX.test(source)) {
+      return GROUP_LOCAL;
     }
 
-    // Package names (eg. 'vue', 'node:fs')
+    // Package names (eg. 'vue', '@crisp-im/library', 'node:fs')
     return GROUP_PACKAGE;
   }
 

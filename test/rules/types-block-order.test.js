@@ -13,7 +13,8 @@ const CONSTANTS = header("CONSTANTS");
 const EXTERNAL = (
   "/** @import { App as VueApp } from \"vue\" */\n" +
   "/** @import { Pinia } from \"pinia\" */\n" +
-  "/** @import { Router, RouterHistory } from \"vue-router\" */\n"
+  "/** @import { Router, RouterHistory } from \"vue-router\" */\n" +
+  "/** @import { Website, WebsiteIncludeScript, WebsiteIncludeStyle } from \"@crisp-im/crisp-library-helpdesk\" */\n"
 );
 
 const INTERNAL = (
@@ -22,7 +23,6 @@ const INTERNAL = (
 );
 
 const LOCAL = (
-  "/** @import { Website, WebsiteIncludeScript, WebsiteIncludeStyle } from \"@crisp-im/crisp-library-helpdesk\" */\n" +
   "/** @import { Translations } from \"@/i18n.js\" */\n" +
   "/** @import { ApiClient } from \"@/injections.js\" */\n"
 );
@@ -60,13 +60,14 @@ ruleTester.run("types-block-order", rule, {
     TYPES + EXTERNAL + "\n" + TYPEDEF,
     TYPES + INTERNAL + "\n" + LOCAL,
 
-    // Any '#' sources together, then any '@' sources and file paths together
+    // Packages (including scoped ones) together, then any '#' sources \
+    //   together, then '@/' sources and file paths together
     TYPES +
       "/** @import { Pinia } from \"pinia\" */\n" +
+      "/** @import { Library } from \"@scope/library\" */\n" +
       "/** @import { readFile } from \"node:fs\" */\n\n" +
       "/** @import { Relay } from \"#relay/types\" */\n" +
       "/** @import { Anything } from \"#anything/else\" */\n\n" +
-      "/** @import { Library } from \"@scope/library\" */\n" +
       "/** @import { Main } from \"@/main.js\" */\n" +
       "/** @import { Helper } from \"./helper.js\" */\n" +
       "/** @import { Other } from \"../other.js\" */\n",
@@ -97,11 +98,11 @@ ruleTester.run("types-block-order", rule, {
       errors: [
         {
           message: "Groups of package imports and '#' imports must be separated by exactly one blank line.",
-          line: 8
+          line: 9
         },
         {
-          message: "Groups of '#' imports and '@' and file path imports must be separated by exactly one blank line.",
-          line: 10
+          message: "Groups of '#' imports and '@/' and file path imports must be separated by exactly one blank line.",
+          line: 11
         }
       ]
     },
@@ -128,19 +129,37 @@ ruleTester.run("types-block-order", rule, {
       ]
     },
 
+    // Scoped packages are package imports, not '@/' imports
+    {
+      code: TYPES +
+        "/** @import { Main } from \"@/main.js\" */\n\n" +
+        "/** @import { Library } from \"@scope/library\" */\n",
+      output: TYPES +
+        "/** @import { Library } from \"@scope/library\" */\n\n" +
+        "/** @import { Main } from \"@/main.js\" */\n",
+      errors: [
+        {
+          message: "Type package imports must be placed before '@/' and file path imports."
+        }
+      ]
+    },
+
     // Wrong order between import groups
     {
       code: TYPES + LOCAL + "\n" + EXTERNAL,
       output: TYPES + EXTERNAL + "\n" + LOCAL,
       errors: [
         {
-          message: "Type package imports must be placed before '@' and file path imports."
+          message: "Type package imports must be placed before '@/' and file path imports."
         },
         {
-          message: "Type package imports must be placed before '@' and file path imports."
+          message: "Type package imports must be placed before '@/' and file path imports."
         },
         {
-          message: "Type package imports must be placed before '@' and file path imports."
+          message: "Type package imports must be placed before '@/' and file path imports."
+        },
+        {
+          message: "Type package imports must be placed before '@/' and file path imports."
         }
       ]
     },

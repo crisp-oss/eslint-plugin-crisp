@@ -35,6 +35,14 @@ ruleTester.run("contextual-comment-syntax", rule, {
     filler(3) + "// Notice: this is important.\nrun();\n",
     filler(3) + "// Important: do not change this.\nrun();\n",
 
+    // Final '!' or '?' are equivalent to a dot
+    filler(3) + "// Notice: this is aging!\nrun();\n",
+    filler(3) + "// Important: is this really needed?\nrun();\n",
+    filler(3) +
+      "// Notice: this is a very long \\\n" +
+      "//   multi-line comment!\n" +
+      "run();\n",
+
     // Multi-line contextual comment, counting as a single comment
     filler(3) +
       "// Notice: this spans \\\n" +
@@ -78,7 +86,7 @@ ruleTester.run("contextual-comment-syntax", rule, {
       output: filler(3) + "// Notice: this is important.\nrun();\n",
       errors: [
         {
-          message: "'Notice' comments must end with a final dot."
+          message: "'Notice' comments must end with a final dot (or '!' / '?')."
         }
       ]
     },
@@ -87,7 +95,7 @@ ruleTester.run("contextual-comment-syntax", rule, {
       output: filler(3) + "// Important: do not change this.\nrun();\n",
       errors: [
         {
-          message: "'Important' comments must end with a final dot."
+          message: "'Important' comments must end with a final dot (or '!' / '?')."
         }
       ]
     },
@@ -104,7 +112,7 @@ ruleTester.run("contextual-comment-syntax", rule, {
         "run();\n",
       errors: [
         {
-          message: "'Notice' comments must end with a final dot.",
+          message: "'Notice' comments must end with a final dot (or '!' / '?').",
           line: 8
         }
       ]
@@ -122,10 +130,10 @@ ruleTester.run("contextual-comment-syntax", rule, {
         "run();\n",
       errors: [
         {
-          message: "'Notice' comments must end with a final dot."
+          message: "'Notice' comments must end with a final dot (or '!' / '?')."
         },
         {
-          message: "'Notice' comments must end with a final dot."
+          message: "'Notice' comments must end with a final dot (or '!' / '?')."
         }
       ]
     },
