@@ -170,6 +170,7 @@ export default function configRecommendedVue(pluginCrisp) {
         "crisp/arrow-block-newline": "error",
         "crisp/consecutive-line-comments": "error",
         "crisp/const": "error",
+        "crisp/contextual-comment-syntax": "error",
         "crisp/enforce-optional": "error",
         "crisp/header-check": "error",
         "crisp/header-comments-check": "error",
