@@ -210,6 +210,7 @@ export default function configRecommended(pluginCrisp) {
         "crisp/ternary-parenthesis": "error",
         "crisp/time-constant-comment": "error",
         "crisp/constants-comments": "error",
+        "crisp/contextual-comment-ratio": "error",
         "crisp/contextual-comment-syntax": "error",
         "crisp/two-lines-between-class-members": "error",
         "crisp/types-block-order": "error",
