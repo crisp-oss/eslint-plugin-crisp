@@ -88,6 +88,11 @@ ruleTester.run("private-methods-order", rule, {
         method("__check_include", "private"),
         method("__generate_another_include", "private")
       ),
+      output: classOf(
+        method("__check_include", "private"),
+        method("__generate_another_include", "private"),
+        method("__generate_include_html", "private")
+      ),
       errors: [
         {
           message: "Private method '__check_include' should be placed before '__generate_include_html' (methods must be sorted alphabetically).",
@@ -106,6 +111,10 @@ ruleTester.run("private-methods-order", rule, {
         method("_beta", "protected"),
         method("_alpha", "protected")
       ),
+      output: classOf(
+        method("_alpha", "protected"),
+        method("_beta", "protected")
+      ),
       errors: [
         {
           message: "Protected method '_alpha' should be placed before '_beta' (methods must be sorted alphabetically)."
@@ -121,6 +130,12 @@ ruleTester.run("private-methods-order", rule, {
         "  __delta() {}\n" +
         "  __bravo() {}\n" +
         "}\n",
+      output: "class Example {\n" +
+        "  __alpha() {}\n" +
+        "  __bravo() {}\n" +
+        "  __charlie() {}\n" +
+        "  __delta() {}\n" +
+        "}\n",
       errors: [
         {
           message: "Private method '__bravo' should be placed before '__charlie' (methods must be sorted alphabetically)."
@@ -134,9 +149,81 @@ ruleTester.run("private-methods-order", rule, {
         "  __beta() {}\n" +
         "  __Alpha() {}\n" +
         "}\n",
+      output: "class Example {\n" +
+        "  __Alpha() {}\n" +
+        "  __beta() {}\n" +
+        "}\n",
       errors: [
         {
           message: "Private method '__Alpha' should be placed before '__beta' (methods must be sorted alphabetically)."
+        }
+      ]
+    },
+
+    // Public methods in between stay in place
+    {
+      code: classOf(
+        method("__charlie", "private"),
+        method("public_method", "public"),
+        method("__alpha", "private")
+      ),
+      output: classOf(
+        method("__alpha", "private"),
+        method("public_method", "public"),
+        method("__charlie", "private")
+      ),
+      errors: [
+        {
+          message: "Private method '__alpha' should be placed before '__charlie' (methods must be sorted alphabetically)."
+        }
+      ]
+    },
+
+    // Protected and private methods are fixed separately
+    {
+      code: classOf(
+        method("_beta", "protected"),
+        method("_alpha", "protected"),
+        method("__beta", "private"),
+        method("__alpha", "private")
+      ),
+      output: classOf(
+        method("_alpha", "protected"),
+        method("_beta", "protected"),
+        method("__alpha", "private"),
+        method("__beta", "private")
+      ),
+      errors: [
+        {
+          message: "Protected method '_alpha' should be placed before '_beta' (methods must be sorted alphabetically)."
+        },
+        {
+          message: "Private method '__alpha' should be placed before '__beta' (methods must be sorted alphabetically)."
+        }
+      ]
+    },
+
+    // Section comments and trailing comments are not moved
+    {
+      code: "class Example {\n" +
+        "  public_method() {} // Trailing\n\n" +
+        "  // --> HELPERS <--\n\n" +
+        "  // Bravo comment\n" +
+        "  __bravo() {}\n\n" +
+        "  /** Alpha JSDoc */\n" +
+        "  __alpha() {}\n" +
+        "}\n",
+      output: "class Example {\n" +
+        "  public_method() {} // Trailing\n\n" +
+        "  // --> HELPERS <--\n\n" +
+        "  /** Alpha JSDoc */\n" +
+        "  __alpha() {}\n\n" +
+        "  // Bravo comment\n" +
+        "  __bravo() {}\n" +
+        "}\n",
+      errors: [
+        {
+          message: "Private method '__alpha' should be placed before '__bravo' (methods must be sorted alphabetically)."
         }
       ]
     }

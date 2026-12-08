@@ -26,6 +26,7 @@ export default {
       category: "Stylistic Issues",
       recommended: false
     },
+    fixable: "code",
     schema: [],
     messages: {
       wrongOrder:
@@ -36,23 +37,114 @@ export default {
   create(context) {
     const sourceCode = context.sourceCode;
 
+    const isSectionComment = (comment) => {
+      return (
+        comment.type === "Line" && SECTION_COMMENT_REGEX.test(comment.value)
+      );
+    };
+
+    const compareNames = (first, second) => {
+      const firstName = first.key.name.toLowerCase();
+      const secondName = second.key.name.toLowerCase();
+
+      if (firstName < secondName) {
+        return -1;
+      }
+
+      return (firstName > secondName) ? 1 : 0;
+    };
+
+    /**
+     * Returns the start of a method, including its leading comments (eg. \
+     *   JSDoc), but excluding section comments and trailing comments of the \
+     *   previous member
+     */
+    const getMethodStart = (member) => {
+      const previousToken = sourceCode.getTokenBefore(member);
+      const comments = sourceCode.getCommentsBefore(member);
+
+      let start = member.range[0];
+
+      for (let index = comments.length - 1; index >= 0; index--) {
+        const comment = comments[index];
+
+        if (
+          isSectionComment(comment) ||
+          (
+            previousToken &&
+            comment.loc.start.line === previousToken.loc.end.line
+          )
+        ) {
+          break;
+        }
+
+        start = comment.range[0];
+      }
+
+      return start;
+    };
+
+    /**
+     * Checks the order of methods within a group, and reports misplaced \
+     *   ones with a fix swapping methods across the group positions
+     */
+    const checkGroup = (methods, visibility) => {
+      const slots = methods.map((method) => {
+        return [getMethodStart(method), method.range[1]];
+      });
+
+      const fix = (fixer) => {
+        const sorted = [...methods].sort(compareNames);
+
+        const text = sorted
+          .map((method, index) => {
+            const separator = (index === 0) ? "" : sourceCode.text.slice(
+              slots[index - 1][1], slots[index][0]
+            );
+
+            return separator + sourceCode.text.slice(
+              getMethodStart(method), method.range[1]
+            );
+          })
+          .join("");
+
+        return fixer.replaceTextRange([slots[0][0], slots.at(-1)[1]], text);
+      };
+
+      methods.forEach((method, index) => {
+        // First previous method that should come after this one
+        const before = methods.slice(0, index).find((previous) => {
+          return compareNames(method, previous) < 0;
+        });
+
+        if (before !== undefined) {
+          context.report({
+            node: method.key,
+            messageId: "wrongOrder",
+            fix: fix,
+
+            data: {
+              visibility: (
+                visibility.charAt(0).toUpperCase() + visibility.slice(1)
+              ),
+              name: method.key.name,
+              before: before.key.name
+            }
+          });
+        }
+      });
+    };
+
     return {
       ClassBody(node) {
-        // Method names seen per group (eg. 'static:private'), within section
-        let previousNames = new Map();
+        // Methods per group (eg. 'static:private'), within each section
+        const groups = [];
+
+        let sectionGroups = new Map();
 
         for (const member of node.body) {
-          const hasSectionComment = sourceCode
-            .getCommentsBefore(member)
-            .some((comment) => {
-              return (
-                comment.type === "Line" &&
-                SECTION_COMMENT_REGEX.test(comment.value)
-              );
-            });
-
-          if (hasSectionComment) {
-            previousNames = new Map();
+          if (sourceCode.getCommentsBefore(member).some(isSectionComment)) {
+            sectionGroups = new Map();
           }
 
           if (
@@ -64,42 +156,29 @@ export default {
             continue;
           }
 
-          const name = member.key.name;
-          const visibility = getVisibility(name);
+          const visibility = getVisibility(member.key.name);
 
           if (visibility === null) {
             continue;
           }
 
-          const group = `${member.static ? "static" : "instance"}:${visibility}`;
+          const key = `${member.static ? "static" : "instance"}:${visibility}`;
 
-          if (!previousNames.has(group)) {
-            previousNames.set(group, []);
+          if (!sectionGroups.has(key)) {
+            const group = {
+              visibility: visibility,
+              methods: []
+            };
+
+            sectionGroups.set(key, group);
+            groups.push(group);
           }
 
-          const groupNames = previousNames.get(group);
+          sectionGroups.get(key).methods.push(member);
+        }
 
-          // First previous method that should come after this one
-          const before = groupNames.find((previousName) => {
-            return name.toLowerCase() < previousName.toLowerCase();
-          });
-
-          if (before !== undefined) {
-            context.report({
-              node: member.key,
-              messageId: "wrongOrder",
-
-              data: {
-                visibility: (
-                  visibility.charAt(0).toUpperCase() + visibility.slice(1)
-                ),
-                name: name,
-                before: before
-              }
-            });
-          }
-
-          groupNames.push(name);
+        for (const group of groups) {
+          checkGroup(group.methods, group.visibility);
         }
       }
     };
