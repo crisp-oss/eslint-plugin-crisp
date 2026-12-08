@@ -93,7 +93,7 @@ export default {
     type: "suggestion",
     docs: {
       description:
-        "Disallow camelCase in variables declared with var, let or const (use snake_case instead).",
+        "Disallow camelCase in variables declared with var, let or const, class members and 'this' properties (use snake_case instead).",
       category: "Stylistic Issues",
       recommended: false
     },
@@ -112,13 +112,37 @@ export default {
 
     messages: {
       noCamelCase:
-        "Variable '{{ name }}' should not use camelCase. Use snake_case instead."
+        "{{ kind }} '{{ name }}' should not use camelCase. Use snake_case instead."
     }
   },
 
   create(context) {
     const options = context.options[0] || {};
     const exceptions = options.exceptions || [];
+
+    const check = (node, name, kind) => {
+      if (isCamelCase(name) && !exceptions.includes(name)) {
+        context.report({
+          node: node,
+          messageId: "noCamelCase",
+
+          data: {
+            kind: kind,
+            name: name
+          }
+        });
+      }
+    };
+
+    // Class member keys (eg. 'readyFunction()', 'fooBar = 1', '#fooBar')
+    const checkClassMember = (node, kind) => {
+      if (
+        !node.computed &&
+        (node.key.type === "Identifier" || node.key.type === "PrivateIdentifier")
+      ) {
+        check(node.key, node.key.name, kind);
+      }
+    };
 
     return {
       VariableDeclarator(node) {
@@ -128,20 +152,35 @@ export default {
         }
 
         collectBoundIdentifiers(node.id).forEach((identifier) => {
-          if (
-            isCamelCase(identifier.name) &&
-            !exceptions.includes(identifier.name)
-          ) {
-            context.report({
-              node: identifier,
-              messageId: "noCamelCase",
-
-              data: {
-                name: identifier.name
-              }
-            });
-          }
+          check(identifier, identifier.name, "Variable");
         });
+      },
+
+      MethodDefinition(node) {
+        if (node.kind !== "constructor") {
+          checkClassMember(node, "Method");
+        }
+      },
+
+      PropertyDefinition(node) {
+        checkClassMember(node, "Property");
+      },
+
+      // Properties assigned to 'this' (eg. 'this.__localesMap = {}')
+      AssignmentExpression(node) {
+        const target = node.left;
+
+        if (
+          target.type === "MemberExpression" &&
+          target.object.type === "ThisExpression" &&
+          !target.computed &&
+          (
+            target.property.type === "Identifier" ||
+            target.property.type === "PrivateIdentifier"
+          )
+        ) {
+          check(target.property, target.property.name, "Property");
+        }
       }
     };
   }

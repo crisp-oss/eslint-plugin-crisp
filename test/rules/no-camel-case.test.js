@@ -3,9 +3,9 @@ import createRuleTester from "../rule-tester.js";
 
 const ruleTester = createRuleTester();
 
-const error = (name) => {
+const error = (name, kind = "Variable") => {
   return {
-    message: `Variable '${name}' should not use camelCase. Use snake_case instead.`
+    message: `${kind} '${name}' should not use camelCase. Use snake_case instead.`
   };
 };
 
@@ -28,6 +28,26 @@ ruleTester.run("no-camel-case", rule, {
     "const someHelper = require(\"some-package\").someHelper;",
     "let { someHelper } = await import(\"some-package\");",
     "let { someValue: some_value, other: [first_item] } = object;",
+    // Class members and 'this' properties
+    "class HTTPManager extends Relay.Manager {\n" +
+      "  constructor(app) { super(app); this.__locales_map = {}; }\n" +
+      "  ready_function() { this.__ready = true; App.logger.info(\"Ready.\"); }\n" +
+      "  get __is_ready() { return this.__ready; }\n" +
+      "  static __instance_count = 0;\n" +
+      "  #private_value = 1;\n" +
+      "}",
+    "class Example { [someKey]() {} }",
+    "this[someKey] = 1;",
+    "other.someValue = 1;",
+    "this.some_value.someValue = 1;",
+    {
+      code: "class Example { toJSON() {} }",
+      options: [
+        {
+          exceptions: ["toJSON"]
+        }
+      ]
+    },
     {
       code: "let someValue = 1;",
       options: [
@@ -39,6 +59,44 @@ ruleTester.run("no-camel-case", rule, {
   ],
 
   invalid: [
+    {
+      code: "class HTTPManager extends Relay.Manager {\n" +
+        "  constructor(app) {\n" +
+        "    super(app);\n\n" +
+        "    this.__localesMap = {};\n" +
+        "  }\n\n" +
+        "  readyFunction() {\n" +
+        "    this.__ready = true;\n" +
+        "  }\n" +
+        "}",
+      errors: [
+        {
+          ...error("__localesMap", "Property"),
+          line: 5
+        },
+        {
+          ...error("readyFunction", "Method"),
+          line: 8
+        }
+      ]
+    },
+    {
+      code: "class Example {\n" +
+        "  get someValue() { return 1; }\n" +
+        "  set someValue(value) {}\n" +
+        "  static someCount = 0;\n" +
+        "  #privateValue = 1;\n" +
+        "  run() { this.#privateValue = 2; this._lastRun += 1; }\n" +
+        "}",
+      errors: [
+        error("someValue", "Method"),
+        error("someValue", "Method"),
+        error("someCount", "Property"),
+        error("privateValue", "Property"),
+        error("privateValue", "Property"),
+        error("_lastRun", "Property")
+      ]
+    },
     {
       code: "let retryCount = 1;",
       errors: [error("retryCount")]
