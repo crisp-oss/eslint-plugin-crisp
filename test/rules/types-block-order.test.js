@@ -68,6 +68,8 @@ ruleTester.run("types-block-order", rule, {
       "/** @import { readFile } from \"node:fs\" */\n\n" +
       "/** @import { Relay } from \"#relay/types\" */\n" +
       "/** @import { Anything } from \"#anything/else\" */\n\n" +
+      "/** @import { Shared } from \"#@/shared.js\" */\n" +
+      "/** @import { Other } from \"#@other/types\" */\n\n" +
       "/** @import { Main } from \"@/main.js\" */\n" +
       "/** @import { Helper } from \"./helper.js\" */\n" +
       "/** @import { Other } from \"../other.js\" */\n",
@@ -140,6 +142,36 @@ ruleTester.run("types-block-order", rule, {
       errors: [
         {
           message: "Type package imports must be placed before '@/' and file path imports."
+        }
+      ]
+    },
+
+    // '#@' sources must come after other '#' sources
+    {
+      code: TYPES +
+        "/** @import { Main } from \"#@/main.js\" */\n" +
+        "/** @import { Relay } from \"#relay/types\" */\n",
+      output: TYPES +
+        "/** @import { Relay } from \"#relay/types\" */\n\n" +
+        "/** @import { Main } from \"#@/main.js\" */\n",
+      errors: [
+        {
+          message: "Type '#' imports must be placed before '#@' imports."
+        }
+      ]
+    },
+
+    // '#' and '#@' sources are separate groups
+    {
+      code: TYPES +
+        "/** @import { Relay } from \"#relay/types\" */\n" +
+        "/** @import { Main } from \"#@/main.js\" */\n",
+      output: TYPES +
+        "/** @import { Relay } from \"#relay/types\" */\n\n" +
+        "/** @import { Main } from \"#@/main.js\" */\n",
+      errors: [
+        {
+          message: "Groups of '#' imports and '#@' imports must be separated by exactly one blank line."
         }
       ]
     },

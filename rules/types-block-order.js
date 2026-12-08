@@ -13,12 +13,14 @@ const LOCAL_SOURCE_REGEX = /^(?:@\/|\.{1,2}\/|\/)/;
 // Groups, in their expected order
 const GROUP_PACKAGE = 0;
 const GROUP_HASH = 1;
-const GROUP_LOCAL = 2;
-const GROUP_TYPEDEF = 3;
+const GROUP_HASH_AT = 2;
+const GROUP_LOCAL = 3;
+const GROUP_TYPEDEF = 4;
 
 const GROUP_NAMES = [
   "package imports",
   "'#' imports",
+  "'#@' imports",
   "'@/' and file path imports",
   "type definitions"
 ];
@@ -46,6 +48,12 @@ function getGroup(comment) {
 
     if (!source) {
       return null;
+    }
+
+    // Sources starting with '#@' (eg. '#@/types'), placed after other '#' \
+    //   sources
+    if (source.startsWith("#@")) {
+      return GROUP_HASH_AT;
     }
 
     // Sources starting with '#' (eg. '#relay/types', '#shared/contract')
