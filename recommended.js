@@ -208,6 +208,7 @@ export default function configRecommended(pluginCrisp) {
         "crisp/ternary-operator-style": "error",
         "crisp/ternary-parenthesis": "error",
         "crisp/time-constant-comment": "error",
+        "crisp/constants-comments": "error",
         "crisp/two-lines-between-class-members": "error",
         "crisp/variable-names": "error",
 

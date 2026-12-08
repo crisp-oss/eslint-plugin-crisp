@@ -9,6 +9,7 @@ import ruleAssignmentParenthesis from "./rules/assignment-parenthesis.js";
 import ruleConsecutiveLineComments from "./rules/consecutive-line-comments.js";
 import ruleConst from "./rules/const.js";
 import ruleConstructorVariables from "./rules/constructor-variables.js";
+import ruleConstantsComments from "./rules/constants-comments.js";
 import ruleEnforceOptional from "./rules/enforce-optional.js";
 import ruleHeaderCheck from "./rules/header-check.js";
 import ruleHeaderCommentsCheck from "./rules/header-comments-check.js";
@@ -104,6 +105,7 @@ const plugin = {
     "consecutive-line-comments": ruleConsecutiveLineComments,
     "const": ruleConst,
     "constructor-variables": ruleConstructorVariables,
+    "constants-comments": ruleConstantsComments,
     "enforce-optional": ruleEnforceOptional,
     "header-check": ruleHeaderCheck,
     "header-comments-check": ruleHeaderCommentsCheck,
