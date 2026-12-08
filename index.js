@@ -10,6 +10,7 @@ import ruleConsecutiveLineComments from "./rules/consecutive-line-comments.js";
 import ruleConst from "./rules/const.js";
 import ruleConstructorVariables from "./rules/constructor-variables.js";
 import ruleConstantsComments from "./rules/constants-comments.js";
+import ruleContextualCommentSyntax from "./rules/contextual-comment-syntax.js";
 import ruleEnforceOptional from "./rules/enforce-optional.js";
 import ruleHeaderCheck from "./rules/header-check.js";
 import ruleHeaderCommentsCheck from "./rules/header-comments-check.js";
@@ -106,6 +107,7 @@ const plugin = {
     "const": ruleConst,
     "constructor-variables": ruleConstructorVariables,
     "constants-comments": ruleConstantsComments,
+    "contextual-comment-syntax": ruleContextualCommentSyntax,
     "enforce-optional": ruleEnforceOptional,
     "header-check": ruleHeaderCheck,
     "header-comments-check": ruleHeaderCommentsCheck,
