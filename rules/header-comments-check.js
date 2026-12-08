@@ -8,6 +8,15 @@ function isHeaderComment(comment) {
   return comment.type === "Block" && HEADER_COMMENT_REGEX.test(comment.value);
 }
 
+// JSDoc comments (eg. '/** @type {X} */'), as opposed to header comments
+function isJsdocComment(comment) {
+  return (
+    comment.type === "Block" &&
+    comment.value.startsWith("*") &&
+    !isHeaderComment(comment)
+  );
+}
+
 function isTypeComment(comment) {
   if (comment.type !== "Block" || !comment.value.startsWith("*")) {
     return false;
@@ -167,12 +176,16 @@ export default {
         return;
       }
 
-      // Find the nearest Block Comment before the startNode (using cached comments)
+      // Find the nearest Block Comment before the startNode (using cached comments), \
+      //   skipping JSDoc comments attached to the node (eg. '/** @type {X} */')
       const nodeStart = startNode.range[0];
       let comment = null;
 
       for (let i = allBlockComments.length - 1; i >= 0; i--) {
-        if (allBlockComments[i].range[1] < nodeStart) {
+        if (
+          allBlockComments[i].range[1] < nodeStart &&
+          !isJsdocComment(allBlockComments[i])
+        ) {
           comment = allBlockComments[i];
 
           break;

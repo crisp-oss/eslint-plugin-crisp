@@ -41,6 +41,23 @@ ruleTester.run("constants-comments", rule, {
       "// eslint-disable-next-line no-magic-numbers\n" +
       "const MAX_ITEMS = 1000;\n",
 
+    // Type-only JSDoc comments
+    CONSTANTS +
+      "/** @type {Record<string, PathName>} */\n" +
+      "const SITEMAP_PAGE_PER_TYPE = {\n" +
+      "  article_category: \"category\",\n" +
+      "  article: \"article\"\n" +
+      "};\n",
+    CONSTANTS +
+      "/**\n * @type {Array<string>}\n */\n" +
+      "const LOCALES = [\"en\"];\n",
+    CONSTANTS +
+      "/** @satisfies {Record<string, number>} */\n" +
+      "const LIMITS = { items: 10 };\n",
+    CONSTANTS +
+      "/** @readonly @enum {string} */\n" +
+      "const STATES = { active: \"active\" };\n",
+
     // Comments outside of the 'CONSTANTS' block
     "// Some comment\nconst MAX_ITEMS = 10;\n",
     CONSTANTS +
@@ -74,6 +91,21 @@ ruleTester.run("constants-comments", rule, {
     {
       code: CONSTANTS +
         "/**\n * Maximum items\n */\n" +
+        "const MAX_ITEMS = 10;\n",
+      errors: [LEADING_ERROR]
+    },
+    // JSDoc with a description, even with a type
+    {
+      code: CONSTANTS +
+        "/**\n * Pages per type\n * @type {Record<string, PathName>}\n */\n" +
+        "const SITEMAP_PAGE_PER_TYPE = {};\n",
+      errors: [LEADING_ERROR]
+    },
+
+    // JSDoc with non-type tags
+    {
+      code: CONSTANTS +
+        "/** @see https://example.com */\n" +
         "const MAX_ITEMS = 10;\n",
       errors: [LEADING_ERROR]
     },

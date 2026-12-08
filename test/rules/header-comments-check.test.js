@@ -20,6 +20,10 @@ ruleTester.run("header-comments-check", rule, {
     },
     {
       filename: "/project/src/example.js",
+      code: `${header("CONSTANTS")}\n\n/** @type {Record<string, string>} */\nconst SITEMAP_PAGE_PER_TYPE = {\n  article: "article"\n};`
+    },
+    {
+      filename: "/project/src/example.js",
       code:
         `${header("TYPES")}\n\n/** @typedef {string} Identifier */\n\n` +
         `${header("EXPORTS")}\n\nexport default {};`
@@ -61,6 +65,15 @@ ruleTester.run("header-comments-check", rule, {
     {
       filename: "/project/src/example.ts",
       code: "const MAX_RETRIES = 3;",
+      errors: [
+        {
+          message: "Variable group must be preceded by a 'CONSTANTS' comment block"
+        }
+      ]
+    },
+    {
+      filename: "/project/src/example.js",
+      code: "/** @type {number} */\nconst MAX_RETRIES = 3;",
       errors: [
         {
           message: "Variable group must be preceded by a 'CONSTANTS' comment block"

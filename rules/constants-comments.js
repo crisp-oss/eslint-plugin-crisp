@@ -5,6 +5,38 @@ const CONSTANTS_HEADER_REGEX = /^\*+\n \* CONSTANTS\n \*+$/;
 // Directive comments (eg. '// eslint-disable-next-line', '// @ts-ignore')
 const DIRECTIVE_COMMENT_REGEX = /^\s*(?:eslint-|eslint\s|global\s|@ts-)/;
 
+// Type tags allowed in type-only JSDoc (eg. '/** @type {Record<string, X>} */')
+const TYPE_TAGS = new Set(["type", "satisfies", "enum", "readonly", "const"]);
+
+/**
+ * Checks whether a comment is a type-only JSDoc (no description, only type \
+ *   tags), eg. '/** @type {object} *\/'
+ */
+function isTypeComment(comment) {
+  if (comment.type !== "Block" || !comment.value.startsWith("*")) {
+    return false;
+  }
+
+  const content = comment.value
+    .split("\n")
+    .map((line) => {
+      return line.replace(/^\s*\*?/, "").trim();
+    })
+    .join("\n")
+    .trim();
+
+  // Type-only comments start with a tag (ie. have no description)
+  if (!content.startsWith("@")) {
+    return false;
+  }
+
+  const tags = content.match(/@\w+/g) || [];
+
+  return tags.every((tag) => {
+    return TYPE_TAGS.has(tag.slice(1));
+  });
+}
+
 function isHeaderComment(comment) {
   return (
     comment.type === "Block" && HEADER_COMMENT_REGEX.test(comment.value)
@@ -86,7 +118,8 @@ export default {
           if (
             comment.range[0] < blockStart ||
             comment.range[1] > blockEnd ||
-            DIRECTIVE_COMMENT_REGEX.test(comment.value)
+            DIRECTIVE_COMMENT_REGEX.test(comment.value) ||
+            isTypeComment(comment)
           ) {
             continue;
           }
