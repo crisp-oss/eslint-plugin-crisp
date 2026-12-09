@@ -15,6 +15,7 @@ import ruleContextualCommentSyntax from "./rules/contextual-comment-syntax.js";
 import ruleEnforceOptional from "./rules/enforce-optional.js";
 import ruleHeaderCheck from "./rules/header-check.js";
 import ruleHeaderCommentsCheck from "./rules/header-comments-check.js";
+import ruleIfConditionStyle from "./rules/if-condition-style.js";
 import ruleImportGroupComment from "./rules/import-group-comment.js";
 import ruleImportGroupOrder from "./rules/import-group-order.js";
 import ruleJsdocAlignParams from "./rules/jsdoc-align-params.js";
@@ -115,6 +116,7 @@ const plugin = {
     "enforce-optional": ruleEnforceOptional,
     "header-check": ruleHeaderCheck,
     "header-comments-check": ruleHeaderCommentsCheck,
+    "if-condition-style": ruleIfConditionStyle,
     "import-group-comment": ruleImportGroupComment,
     "import-group-order": ruleImportGroupOrder,
     "jsdoc-align-params": ruleJsdocAlignParams,
