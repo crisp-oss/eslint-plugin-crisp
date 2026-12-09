@@ -3,12 +3,12 @@ import createRuleTester from "../rule-tester.js";
 
 const ruleTester = createRuleTester();
 
-// Conditions too long to fit on a single line (over 100 characters)
+// Conditions too long to fit on a single line (over 80 characters)
 const LONG_FIRST = "first_condition_value && second_condition_value && third_condition_value &&";
 const LONG_LAST = "very_long_condition_value";
 
 const SINGLE_LINE_ERROR = {
-  message: "This 'if' condition fits within 100 characters and must be written on a single line."
+  message: "This 'if' condition fits within 80 characters and must be written on a single line."
 };
 
 const OPENING_ERROR = {
@@ -53,6 +53,15 @@ ruleTester.run("if-condition-style", rule, {
 
     // Custom maximum length
     {
+      code: "if (first_condition_value && second_condition_value && third_condition_value &&\n" +
+        "      fourth_value) {}",
+      options: [
+        {
+          maxLength: 90
+        }
+      ]
+    },
+    {
       code: "if (first &&\n      second) {}",
       options: [
         {
@@ -73,6 +82,23 @@ ruleTester.run("if-condition-style", rule, {
       code: "function run() {\n  if (\n    condition\n  ) {\n    run();\n  }\n}",
       output: "function run() {\n  if (condition) {\n    run();\n  }\n}",
       errors: [SINGLE_LINE_ERROR]
+    },
+
+    // Condition fitting within a custom maximum length
+    {
+      code: "if (first_condition_value && second_condition_value && third_condition_value &&\n" +
+        "      fourth_value) {}",
+      output: "if (first_condition_value && second_condition_value && third_condition_value && fourth_value) {}",
+      options: [
+        {
+          maxLength: 100
+        }
+      ],
+      errors: [
+        {
+          message: "This 'if' condition fits within 100 characters and must be written on a single line."
+        }
+      ]
     },
 
     // Condition fitting on a single line

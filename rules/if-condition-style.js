@@ -1,5 +1,6 @@
-// Maximum line length, matching the 'max-len' rule of the recommended config
-const DEFAULT_MAX_LENGTH = 100;
+// Default maximum line length (configurable via the 'maxLength' option, eg. \
+//   to match the 'max-len' rule)
+const DEFAULT_MAX_LENGTH = 80;
 
 // Minimum indentation of continuation lines, relative to the 'if' line
 const MIN_CONTINUATION_INDENT = 4;

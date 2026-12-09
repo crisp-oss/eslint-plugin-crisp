@@ -3,6 +3,9 @@ import pluginJSDoc from "eslint-plugin-jsdoc";
 import pluginJSONC from "eslint-plugin-jsonc";
 import * as parserJSONC from "jsonc-eslint-parser";
 
+// Maximum line length, shared by rules that depend on it
+const MAX_LINE_LENGTH = 100;
+
 export default function configRecommended(pluginCrisp) {
   return [
     pluginJSDoc.configs["flat/recommended"],
@@ -95,7 +98,7 @@ export default function configRecommended(pluginCrisp) {
         "keyword-spacing": "error",
         "linebreak-style": ["error", "unix"],
         "max-len": ["error", {
-          "code": 100,
+          "code": MAX_LINE_LENGTH,
           "ignorePattern": "^\\s*(?:\\/\\*\\*|\\*) @(?:import|typedef|property)"
         }],
         "no-console": "warn",
@@ -169,7 +172,13 @@ export default function configRecommended(pluginCrisp) {
         "crisp/enforce-optional": "error",
         "crisp/header-check": "error",
         "crisp/header-comments-check": "error",
-        "crisp/if-condition-style": "error",
+        "crisp/if-condition-style": [
+          "error",
+
+          {
+            "maxLength": MAX_LINE_LENGTH
+          }
+        ],
         "crisp/local-function-prefix": "error",
         "crisp/logger-arguments": "error",
         "crisp/methods-naming": "error",
