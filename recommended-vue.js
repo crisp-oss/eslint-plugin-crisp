@@ -6,6 +6,8 @@ import pluginVuePug from "eslint-plugin-vue-pug";
 import pluginJSONC from "eslint-plugin-jsonc";
 import * as parserJSONC from "jsonc-eslint-parser";
 
+const MAX_LINE_LENGTH = 100;
+
 export default function configRecommendedVue(pluginCrisp) {
   return [
     pluginJS.configs.recommended,
@@ -93,7 +95,13 @@ export default function configRecommendedVue(pluginCrisp) {
             "ObjectExpression": 1,
             "ImportDeclaration": 1,
             "flatTernaryExpressions": false,
-            "offsetTernaryExpressions": true
+            "offsetTernaryExpressions": true,
+            "ignoredNodes": [
+              // 'crisp/if-condition-style' formats the condition inside 'if (...)'. \
+              //   'indent' still checks the code inside '{ ... }'.
+              "IfStatement > *.test",
+              "IfStatement > *.test *"
+            ]
           }
         ],
         "key-spacing": ["error", { "beforeColon": false, "afterColon": true }],
@@ -174,6 +182,10 @@ export default function configRecommendedVue(pluginCrisp) {
         "crisp/enforce-optional": "error",
         "crisp/header-check": "error",
         "crisp/header-comments-check": "error",
+        "crisp/if-condition-style": [
+          "error",
+          { "maxLength": MAX_LINE_LENGTH }
+        ],
         "crisp/import-group-comment": "error",
         "crisp/import-group-order": "error",
         "crisp/methods-naming": "error",
@@ -349,7 +361,7 @@ export default function configRecommendedVue(pluginCrisp) {
           "error",
 
           {
-            "code": 100,
+            "code": MAX_LINE_LENGTH,
             "template": 999,
             "ignorePattern": "^import|^\\s*(?:\\/\\*\\*|\\*) @(?:import|typedef|property)|\`(.+?)\`|\/\\*\\* \@type|\@return \\{|\\*{20,}",
             "ignoreStrings": true,
