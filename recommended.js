@@ -3,7 +3,6 @@ import pluginJSDoc from "eslint-plugin-jsdoc";
 import pluginJSONC from "eslint-plugin-jsonc";
 import * as parserJSONC from "jsonc-eslint-parser";
 
-// Maximum line length, shared by rules that depend on it
 const MAX_LINE_LENGTH = 100;
 
 export default function configRecommended(pluginCrisp) {
@@ -88,7 +87,10 @@ export default function configRecommended(pluginCrisp) {
             "ignoredNodes": [
               "BinaryExpression",
               "ConditionalExpression",
-              "IfStatement *",
+              // 'crisp/if-condition-style' formats the condition inside 'if (...)'. \
+              //   'indent' still checks the code inside '{ ... }'.
+              "IfStatement > *.test",
+              "IfStatement > *.test *",
               "VariableDeclarator > CallExpression",
               "CallExpression > ArrayExpression"
             ]
