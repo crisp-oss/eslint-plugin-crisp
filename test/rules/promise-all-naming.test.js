@@ -32,6 +32,18 @@ ruleTester.run("promise-all-naming", rule, {
       "  return Promise.all(_promise_all);",
       "}"
     ),
+    // Suffixed names, to define several in the same scope
+    lines(
+      "function run() {",
+      "  let _promise_all_users = [],",
+      "    _promise_all_user_tasks = [];",
+      "",
+      "  return Promise.all(_promise_all_users)",
+      "    .then(() => {",
+      "      return Promise.all(_promise_all_user_tasks);",
+      "    });",
+      "}"
+    ),
     lines(
       "function run() {",
       "  return Promise.all([",
@@ -73,6 +85,25 @@ ruleTester.run("promise-all-naming", rule, {
   ],
 
   invalid: [
+    // Malformed suffixes
+    {
+      code: lines(
+        "function run() {",
+        "  let _promise_all_ = [],",
+        "    _promise_allUsers = [],",
+        "    _promise_all_Users = [];",
+        "",
+        "  Promise.all(_promise_all_);",
+        "  Promise.all(_promise_allUsers);",
+        "  Promise.all(_promise_all_Users);",
+        "}"
+      ),
+      errors: [
+        error("_promise_all_"),
+        error("_promise_allUsers"),
+        error("_promise_all_Users")
+      ]
+    },
     {
       code: lines(
         "function run() {",

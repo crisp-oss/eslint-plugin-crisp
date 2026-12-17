@@ -1,4 +1,5 @@
-const EXPECTED_NAME = "_promise_all";
+// Matches allowed names (eg. '_promise_all' or '_promise_all_users')
+const EXPECTED_NAME_REGEX = /^_promise_all(_[a-z0-9]+)*$/;
 
 /**
  * Checks whether a node is a 'Promise.all()' call
@@ -33,14 +34,14 @@ export default {
   meta: {
     type: "suggestion",
     docs: {
-      description: "Require local variables passed to 'Promise.all()' to be named '_promise_all'.",
+      description: "Require local variables passed to 'Promise.all()' to be named '_promise_all' (optionally suffixed, eg. '_promise_all_users').",
       category: "Stylistic Issues",
       recommended: false
     },
     schema: [],
     messages: {
       promiseAllNaming:
-        "Variable '{{ name }}' passed to 'Promise.all()' should be named '_promise_all'."
+        "Variable '{{ name }}' passed to 'Promise.all()' should be named '_promise_all' (or '_promise_all_<subname>')."
     }
   },
 
@@ -54,7 +55,10 @@ export default {
         const argument = node.arguments[0];
 
         // Inline arrays (eg. 'Promise.all([...])') involve no variable
-        if (argument?.type !== "Identifier" || argument.name === EXPECTED_NAME) {
+        if (
+          argument?.type !== "Identifier" ||
+          EXPECTED_NAME_REGEX.test(argument.name) === true
+        ) {
           return;
         }
 
