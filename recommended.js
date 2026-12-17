@@ -217,6 +217,7 @@ export default function configRecommended(pluginCrisp) {
             "checkColon": false
           }
         ],
+        "crisp/optional-arguments-comments": "error",
         "crisp/private-methods-order": "error",
         "crisp/promise-all-naming": "error",
         "crisp/promise-chain-style": "error",

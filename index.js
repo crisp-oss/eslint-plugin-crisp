@@ -53,6 +53,7 @@ import ruleNoReturnOnlyInterface from "./rules/no-return-only-interface.js";
 import ruleNoSnakeCase from "./rules/no-snake-case.js";
 import ruleNoUnderscorePrefix from "./rules/no-underscore-prefix.js";
 import ruleOneSpaceAfterOperator from "./rules/one-space-after-operator.js";
+import ruleOptionalArgumentsComments from "./rules/optional-arguments-comments.js";
 import rulePrivateMethodsOrder from "./rules/private-methods-order.js";
 import rulePromiseAllNaming from "./rules/promise-all-naming.js";
 import rulePromiseChainStyle from "./rules/promise-chain-style.js";
@@ -157,6 +158,7 @@ const plugin = {
     "no-snake-case": ruleNoSnakeCase,
     "no-underscore-prefix": ruleNoUnderscorePrefix,
     "one-space-after-operator": ruleOneSpaceAfterOperator,
+    "optional-arguments-comments": ruleOptionalArgumentsComments,
     "private-methods-order": rulePrivateMethodsOrder,
     "promise-all-naming": rulePromiseAllNaming,
     "promise-chain-style": rulePromiseChainStyle,
