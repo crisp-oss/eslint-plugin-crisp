@@ -216,6 +216,7 @@ export default function configRecommended(pluginCrisp) {
           }
         ],
         "crisp/private-methods-order": "error",
+        "crisp/promise-all-naming": "error",
         "crisp/promise-chain-style": "error",
         "crisp/regex-in-constructor": "error",
         "crisp/ternary-operator-style": "error",

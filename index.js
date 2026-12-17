@@ -52,6 +52,7 @@ import ruleNoSnakeCase from "./rules/no-snake-case.js";
 import ruleNoUnderscorePrefix from "./rules/no-underscore-prefix.js";
 import ruleOneSpaceAfterOperator from "./rules/one-space-after-operator.js";
 import rulePrivateMethodsOrder from "./rules/private-methods-order.js";
+import rulePromiseAllNaming from "./rules/promise-all-naming.js";
 import rulePromiseChainStyle from "./rules/promise-chain-style.js";
 import ruleRegexInConstructor from "./rules/regex-in-constructor.js";
 import ruleTernaryOperatorStyle from "./rules/ternary-operator-style.js";
@@ -153,6 +154,7 @@ const plugin = {
     "no-underscore-prefix": ruleNoUnderscorePrefix,
     "one-space-after-operator": ruleOneSpaceAfterOperator,
     "private-methods-order": rulePrivateMethodsOrder,
+    "promise-all-naming": rulePromiseAllNaming,
     "promise-chain-style": rulePromiseChainStyle,
     "regex-in-constructor": ruleRegexInConstructor,
     "ternary-operator-style": ruleTernaryOperatorStyle,
