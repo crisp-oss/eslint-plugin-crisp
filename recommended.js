@@ -189,6 +189,7 @@ export default function configRecommended(pluginCrisp) {
         "crisp/newline-after-switch-case": "error",
         "crisp/no-async": "error",
         "crisp/no-camel-case": "error",
+        "crisp/no-early-return": "error",
         "crisp/no-extra-line-within-function": "error",
         "crisp/no-init-before-promise-chain": "error",
         "crisp/no-inline-function-in-ternary": "error",
