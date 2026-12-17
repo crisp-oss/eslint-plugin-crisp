@@ -13,6 +13,7 @@ import ruleConstantsComments from "./rules/constants-comments.js";
 import ruleContextualCommentRatio from "./rules/contextual-comment-ratio.js";
 import ruleContextualCommentSyntax from "./rules/contextual-comment-syntax.js";
 import ruleEnforceOptional from "./rules/enforce-optional.js";
+import ruleExplicitPromiseReturn from "./rules/explicit-promise-return.js";
 import ruleHeaderCheck from "./rules/header-check.js";
 import ruleHeaderCommentsCheck from "./rules/header-comments-check.js";
 import ruleIfConditionStyle from "./rules/if-condition-style.js";
@@ -116,6 +117,7 @@ const plugin = {
     "contextual-comment-ratio": ruleContextualCommentRatio,
     "contextual-comment-syntax": ruleContextualCommentSyntax,
     "enforce-optional": ruleEnforceOptional,
+    "explicit-promise-return": ruleExplicitPromiseReturn,
     "header-check": ruleHeaderCheck,
     "header-comments-check": ruleHeaderCommentsCheck,
     "if-condition-style": ruleIfConditionStyle,

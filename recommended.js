@@ -172,6 +172,7 @@ export default function configRecommended(pluginCrisp) {
         "crisp/const": "error",
         "crisp/constructor-variables": "error",
         "crisp/enforce-optional": "error",
+        "crisp/explicit-promise-return": "error",
         "crisp/header-check": "error",
         "crisp/header-comments-check": "error",
         "crisp/if-condition-style": [
