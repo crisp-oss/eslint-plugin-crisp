@@ -44,6 +44,7 @@ import ruleNoEarlyReturn from "./rules/no-early-return.js";
 import ruleNoExtraLineWithinFunction from "./rules/no-extra-line-within-function.js";
 import ruleNoInitBeforePromiseChain from "./rules/no-init-before-promise-chain.js";
 import ruleNoInlineFunctionInTernary from "./rules/no-inline-function-in-ternary.js";
+import ruleNoMultilineChainedDeclarations from "./rules/no-multiline-chained-declarations.js";
 import ruleNoNestedPromises from "./rules/no-nested-promises.js";
 import ruleNoUselessTemplateLiterals from "./rules/no-useless-template-literals.js";
 import ruleNoVarInBlocks from "./rules/no-var-in-blocks.js";
@@ -149,6 +150,7 @@ const plugin = {
     "no-extra-line-within-function": ruleNoExtraLineWithinFunction,
     "no-init-before-promise-chain": ruleNoInitBeforePromiseChain,
     "no-inline-function-in-ternary": ruleNoInlineFunctionInTernary,
+    "no-multiline-chained-declarations": ruleNoMultilineChainedDeclarations,
     "no-nested-promises": ruleNoNestedPromises,
     "no-var-in-blocks": ruleNoVarInBlocks,
     "object-multiline": ruleObjectMultiline,
