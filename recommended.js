@@ -294,6 +294,7 @@ export default function configRecommended(pluginCrisp) {
           }
         ],
         "crisp/jsdoc-typedef-align": "error",
+        "crisp/jsdoc-union-spacing": "error",
         "crisp/jsdoc-promise-chain-variables": "error"
       }
     },

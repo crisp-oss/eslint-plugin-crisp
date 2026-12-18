@@ -278,6 +278,7 @@ export default function configRecommendedVue(pluginCrisp) {
 
         // Crisp JSDoc rules
         "crisp/jsdoc-align-params": "error",
+        "crisp/jsdoc-union-spacing": "error",
         "crisp/jsdoc-check-indentation": "error",
         "crisp/jsdoc-check-optional-params": "error",
         "crisp/jsdoc-enforce-access": "error",

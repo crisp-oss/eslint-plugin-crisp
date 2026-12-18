@@ -30,6 +30,7 @@ import ruleJsdocNoParamReturn from "./rules/jsdoc-no-param-return.js";
 import ruleJsdocRequireDescriptionUppercase from "./rules/jsdoc-require-description-uppercase.js";
 import ruleJsdocDescriptionLength from "./rules/jsdoc-description-length.js";
 import ruleJsdocTypedefAlign from "./rules/jsdoc-typedef-align.js";
+import ruleJsdocUnionSpacing from "./rules/jsdoc-union-spacing.js";
 import ruleJsonBlockSpacing from "./rules/json-block-spacing.js";
 import ruleJsdocPromiseChainVariables from "./rules/jsdoc-promise-chain-variables.js";
 import ruleLocalFunctionPrefix from "./rules/local-function-prefix.js";
@@ -135,6 +136,7 @@ const plugin = {
     "jsdoc-require-description-uppercase": ruleJsdocRequireDescriptionUppercase,
     "jsdoc-description-length": ruleJsdocDescriptionLength,
     "jsdoc-typedef-align": ruleJsdocTypedefAlign,
+    "jsdoc-union-spacing": ruleJsdocUnionSpacing,
     "jsdoc-promise-chain-variables": ruleJsdocPromiseChainVariables,
     "json-block-spacing": ruleJsonBlockSpacing,
     "local-function-prefix": ruleLocalFunctionPrefix,
