@@ -4,9 +4,41 @@ const GENERATOR_REGEX = /^\s*\*\s*@generator/;
 const CLASS_REGEX = /^\s*\*\s*@class\b/;
 const CLASSDESC_REGEX = /^\s*\*\s*@classdesc\s*(.*)/;
 const TEMPLATE_REGEX = /^\s*\*\s*@template\b\s*(.*)/;
-const PARAM_REGEX = /^\s*\*\s*@param\s*\{\s*(.+?)\s*\}\s*(\S+)/;
-const RETURN_REGEX = /^\s*\*\s*@return\s*\{\s*(.+?)\s*\}\s*(.*)/;
-const YIELD_REGEX = /^\s*\*\s*@yields\s*\{\s*(.+?)\s*\}\s*(.*)/;
+const PARAM_REGEX = /^\s*\*\s*@param\s*\{/;
+const RETURN_REGEX = /^\s*\*\s*@return\s*\{/;
+const YIELD_REGEX = /^\s*\*\s*@yields\s*\{/;
+
+/**
+ * Extracts a brace-balanced type following a tag (nested types such as
+ *   `{{a: string}|null}` would otherwise be cut at the first closing brace)
+ */
+function matchTypedTag(line, regex) {
+  const match = line.match(regex);
+
+  if (!match) {
+    return null;
+  }
+
+  const start = match.index + match[0].length;
+  let depth = 1;
+
+  for (let i = start; i < line.length; i++) {
+    if (line[i] === "{") {
+      depth++;
+    } else if (line[i] === "}") {
+      depth--;
+
+      if (depth === 0) {
+        return {
+          type: line.slice(start, i).trim(),
+          rest: line.slice(i + 1).trim()
+        };
+      }
+    }
+  }
+
+  return null;
+}
 
 function parseJSDoc(jsdoc) {
   const lines = jsdoc.split("\n");
@@ -80,40 +112,22 @@ function parseJSDoc(jsdoc) {
       });
     }
 
-    const paramMatch = line.match(PARAM_REGEX);
-    if (paramMatch) {
-      const [, type, name] = paramMatch;
-      params.push({ type, name });
+    const paramMatch = matchTypedTag(line, PARAM_REGEX);
+    if (paramMatch && paramMatch.type && paramMatch.rest) {
+      params.push({
+        type: paramMatch.type,
+        name: paramMatch.rest.split(/\s+/)[0]
+      });
     }
 
-    const returnMatch = line.match(RETURN_REGEX);
-    if (returnMatch) {
-      let [, type, desc] = returnMatch;
-
-      if (type && type[0] === "{" && desc[0] === "}") {
-        if (desc && desc[0] === "}") {
-          desc = desc.substring(1, desc.length);
-
-          type += " }";
-        }
-      }
-
-      returnLine = { type, description: desc.trim() };
+    const returnMatch = matchTypedTag(line, RETURN_REGEX);
+    if (returnMatch && returnMatch.type) {
+      returnLine = { type: returnMatch.type, description: returnMatch.rest };
     }
 
-    const yieldMatch = line.match(YIELD_REGEX);
-    if (yieldMatch) {
-      let [, type, desc] = yieldMatch;
-
-      if (type && type[0] === "{" && desc[0] === "}") {
-        if (desc && desc[0] === "}") {
-          desc = desc.substring(1, desc.length);
-
-          type += " }";
-        }
-      }
-
-      yieldLine = { type, description: desc.trim() };
+    const yieldMatch = matchTypedTag(line, YIELD_REGEX);
+    if (yieldMatch && yieldMatch.type) {
+      yieldLine = { type: yieldMatch.type, description: yieldMatch.rest };
     }
 
     const scopeMatch = line.match(SCOPE_REGEX);
