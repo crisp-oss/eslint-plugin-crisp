@@ -8,7 +8,7 @@ ruleTester.run("jsdoc-align-params", withoutFixes(rule), {
     "/**\n * Fetch a value.\n * @public\n * @param  {string} value\n * @return {string} Result.\n */\nfunction fetchValue(value) { return value; }",
     "/**\n * Produce values.\n * @protected\n * @internal\n * @generator\n * @param  {number} count\n * @yields {number} Next value.\n */\nfunction* values(count) { yield count; }",
     "/** A compact comment. */\nconst value = 1;",
-    "/**\n * Find an entry.\n * @public\n * @param  {{a: string}} options\n * @return {{name: string}|null} Entry\n */\nfunction findEntry(options) { return null; }",
+    "/**\n * Find an entry.\n * @public\n * @param  {{a: string}}         options\n * @return {{name: string}|null} Entry\n */\nfunction findEntry(options) { return null; }",
     "/**\n * Find an entry.\n * @public\n * @return {{ name: string }} Entry\n */\nfunction findEntry() { return null; }",
     "/**\n * Missing scope is ignored.\n * @param {string} value\n */\nfunction ignored(value) { return value; }"
   ],
